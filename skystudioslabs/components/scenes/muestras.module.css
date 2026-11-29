@@ -301,3 +301,9 @@
   .marco:hover, .marco:focus-visible { transform: none; }
   .marco, .captura img, .marco::after, .play { transition: none; }
 }
+
+/* Arrastre con el dedo o el ratón (el movimiento lo lleva JS; la animación CSS queda de respaldo sin JS) */
+.fila { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.fila:active { cursor: grabbing; }
+.fila img { -webkit-user-drag: none; }
+.pista[style] { animation: none !important; }

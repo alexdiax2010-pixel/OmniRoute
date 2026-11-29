@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MUESTRAS, demoMuestra, funcionesDe, imagenMuestra, type Muestra } from "@/config/muestras";
 import { linkWhatsApp } from "@/config/sitio";
+import { useFranjaInfinita } from "./useFranjaInfinita";
 import s from "./muestras.module.css";
 
 const dos = (n: number) => String(n).padStart(2, "0");
@@ -19,7 +20,7 @@ function Tarjeta({ m, i, abrir, oculta }: { m: Muestra; i: number; abrir: (i: nu
           <span>Concepto de demostración</span>
         </span>
         <span className={s.captura}>
-          <Image src={imagenMuestra(m.id)} alt="" width={1280} height={800} sizes="(max-width: 700px) 300px, 440px" loading="lazy" />
+          <Image src={imagenMuestra(m.id)} alt="" draggable={false} width={1280} height={800} sizes="(max-width: 700px) 300px, 440px" loading="lazy" />
           <span className={s.play} aria-hidden="true">
             <svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
             Ver demo
@@ -72,6 +73,17 @@ function Pantalla({ m }: { m: Muestra }) {
 export function PortafolioMuestras() {
   const dialogo = useRef<HTMLDialogElement>(null);
   const [actual, setActual] = useState<number | null>(null);
+  const pista = useRef<HTMLUListElement>(null);
+  const zona = useRef<HTMLDivElement>(null);
+  const pausada = useRef(false);
+  useEffect(() => {
+    pausada.current = actual !== null;
+  }, [actual]);
+  const [segundos, setSegundos] = useState(90);
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 700px)").matches) setSegundos(70);
+  }, []);
+  useFranjaInfinita(pista, zona, { segundos, pausada });
 
   const abrir = useCallback((i: number) => {
     setActual(i);
@@ -90,13 +102,13 @@ export function PortafolioMuestras() {
           Así se puede ver <em className="hl">tu negocio</em>
         </h3>
         <p className="muted">
-          Conceptos de demostración que diseñamos para negocios ficticios. Toca cualquiera para verlo funcionando: pedidos,
-          citas, cotizaciones y WhatsApp.
+          Conceptos de demostración que diseñamos para negocios ficticios. Desliza la franja con el dedo y toca cualquiera para verlo funcionando:
+          pedidos, citas, cotizaciones y WhatsApp.
         </p>
       </div>
 
-      <div className={s.fila} data-pausa={actual !== null || undefined}>
-        <ul className={s.pista}>
+      <div ref={zona} className={s.fila} data-pausa={actual !== null || undefined}>
+        <ul ref={pista} className={s.pista}>
           {MUESTRAS.map((x, i) => (
             <Tarjeta key={x.id} m={x} i={i} abrir={abrir} />
           ))}

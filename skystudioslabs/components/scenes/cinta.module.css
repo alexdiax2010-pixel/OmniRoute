@@ -71,3 +71,9 @@
 @media (prefers-reduced-motion: reduce) {
   .franja .estrella { animation-duration: 16s !important; animation-iteration-count: infinite !important; }
 }
+
+/* Arrastre con el dedo o el ratón (el movimiento lo lleva JS; la animación CSS queda de respaldo sin JS) */
+.franja { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.franja:active { cursor: grabbing; }
+.franja img { -webkit-user-drag: none; }
+.pista[style] { animation: none !important; }
