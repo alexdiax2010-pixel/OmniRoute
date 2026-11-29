@@ -2,6 +2,7 @@ import s from "./scenes.module.css";
 import Image from "next/image";
 import { PORTAFOLIO, clientesSinSitio } from "@/config/portafolio";
 import { PortafolioMuestras } from "./PortafolioMuestras";
+import { CintaMovimiento } from "./CintaMovimiento";
 
 const MAX_ESTRELLAS = 48;
 
@@ -127,6 +128,7 @@ export function SceneConstelacion({ activos }: { activos: number }) {
             ))}
           </ul>
         </div>
+        <CintaMovimiento />
         <PortafolioMuestras />
         {/* Reseñas: solo reales. Mientras la lista esté vacía no se muestra nada (nunca cajas
             con marcadores en la portada). Agrega aquí reseñas verificadas: { texto, autor }. */}

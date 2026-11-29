@@ -1,0 +1,73 @@
+/* Cinta de movimiento continuo (dos franjas cruzadas). SOLO var(--fs-title) aquí. */
+.cinta {
+  position: relative;
+  z-index: 2;
+  margin: 0 calc(-1 * var(--gutter)) 24px;
+  padding: clamp(40px, 7vw, 90px) 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.franja {
+  position: relative;
+  width: 112%;
+  margin-left: -6%;
+  overflow: hidden;
+  padding: 18px 0;
+  white-space: nowrap;
+}
+.franjaA {
+  transform: rotate(-3deg);
+  background: linear-gradient(90deg, var(--c-ember), var(--c-orange));
+  color: var(--k-140700, #140700);
+  box-shadow: 0 30px 80px -30px rgba(var(--k-rgb-255-74-28, 255, 74, 28), 0.75);
+  z-index: 2;
+}
+.franjaB {
+  transform: rotate(2.4deg);
+  margin-top: -18px;
+  background: var(--c-surface);
+  border-block: 1px solid var(--c-line);
+  z-index: 1;
+}
+.pista {
+  display: inline-flex;
+  will-change: transform;
+  animation: correr 40s linear infinite;
+}
+.franjaB .pista { animation-direction: reverse; animation-duration: 55s; }
+/* Con JS el movimiento lo controla el scroll: se apaga la animación CSS de respaldo. */
+.pista[style] { animation: none; }
+@keyframes correr { to { transform: translateX(-50%); } }
+
+.palabra {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-right: 0.5em;
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--fs-title);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.franjaB .palabra {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--c-text);
+}
+.franjaB .palabra:nth-child(3n + 2) {
+  color: var(--c-text);
+  -webkit-text-stroke: 0;
+}
+.estrella {
+  width: 0.55em;
+  height: 0.55em;
+  flex: none;
+  fill: currentColor;
+  animation: girar 6s linear infinite;
+}
+.franjaB .estrella { fill: var(--c-ember); }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pista, .estrella { animation: none; }
+}
