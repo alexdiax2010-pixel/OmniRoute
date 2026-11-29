@@ -19,7 +19,7 @@
 ## Del subagente de contenido (D)
 - [ ] Precios del catálogo de la rama (nov 2026, sin IVA) — ¿siguen vigentes y se publican? Página web desde $2,500 (talleres/barberías) y $4,500 (consultorios); Google Maps $700 + $500/mes; Redes $2,500/mes (12 publicaciones); Chatbot desde $3,500 + $800/mes; combos Taller Visible $4,200 (+$700/mes), Agenda Llena $6,000 (+$3,000/mes), Consultorio Pro $9,900 (+$1,700/mes) o $12,900 con página Premium. ¿Con o sin IVA?
 - [ ] Precio de los paquetes Básico, Estándar y Premium del sitio.
-- [ ] El catálogo dice "hosting incluido el primer año", pero el mantenimiento de $1,099/mes incluye hosting. ¿Cuál es la regla?
+- [ ] El catálogo dice "hosting incluido el primer año", pero el plan mensual de $1,099/mes incluye hosting. ¿Cuál es la regla?
 - [ ] ¿Se ofrecen "2 rondas de cambios" y pago "50% anticipo / 50% al entregar"?
 - [ ] Tiempo de entrega real (marcador `[TIEMPO DE ENTREGA]`).
 - [ ] Aviso de privacidad: hace falta uno antes de prometer "no compartimos tus datos".

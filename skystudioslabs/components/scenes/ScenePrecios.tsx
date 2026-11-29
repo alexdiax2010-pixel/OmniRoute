@@ -1,4 +1,4 @@
-import { MANTENIMIENTO, PAQUETES, formatoPrecio } from "@/config/precios";
+import { PLAN_MENSUAL, PAQUETES, formatoPrecio } from "@/config/precios";
 import s from "./scenes.module.css";
 
 function Precio({ valor, sufijo }: { valor: number | null; sufijo?: string }) {
@@ -25,7 +25,7 @@ export function ScenePrecios() {
               Precios <em className="hl">claros</em>, sin letras chiquitas
             </h2>
             <p className="muted" data-anim style={{ marginTop: 16 }}>
-              Pago único por tu página y, si quieres, mantenimiento mensual. Antes de todo: tu boceto es gratis.
+              Pago único por tu página y, si quieres, un plan mensual. Antes de todo: tu boceto es gratis.
             </p>
             <div className={`grid grid-3 ${s.plans}`}>
               {PAQUETES.map((p) => (
@@ -52,11 +52,11 @@ export function ScenePrecios() {
             </div>
             <article className={`card ${s.maint}`} data-plan>
               <div>
-                <h3 className="t-title">{MANTENIMIENTO.nombre}</h3>
-                <Precio valor={MANTENIMIENTO.precio} sufijo="al mes" />
+                <h3 className="t-title">{PLAN_MENSUAL.nombre}</h3>
+                <Precio valor={PLAN_MENSUAL.precio} sufijo="al mes" />
               </div>
               <ul>
-                {MANTENIMIENTO.incluye.map((x) => (
+                {PLAN_MENSUAL.incluye.map((x) => (
                   <li key={x}>{x}</li>
                 ))}
               </ul>

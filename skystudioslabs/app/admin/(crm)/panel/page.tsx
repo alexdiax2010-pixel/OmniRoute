@@ -57,7 +57,7 @@ export default async function Panel() {
         <div className={s.kpi}>
           <div className={s.kpiLabel}>Ingreso recurrente</div>
           <div className={s.kpiValor}>{formatoMXN(m.recurrenteMensual)}</div>
-          <div className={s.muted}>mantenimientos al mes</div>
+          <div className={s.muted}>planes mensuales activos</div>
         </div>
         <div className={s.kpi}>
           <div className={s.kpiLabel}>Tareas</div>

@@ -54,8 +54,8 @@ export const PAQUETES: Paquete[] = [
   },
 ];
 
-export const MANTENIMIENTO = {
-  nombre: "Mantenimiento mensual",
+export const PLAN_MENSUAL = {
+  nombre: "Plan mensual",
   /** MXN al mes. */
   precio: 1099 as number | null,
   incluye: ["Hosting en tu link", "Cambios menores cada mes", "Soporte por WhatsApp"],

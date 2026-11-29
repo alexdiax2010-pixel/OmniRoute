@@ -67,7 +67,7 @@ const faqDominio: FAQ = {
 const faqCambios: FAQ = {
   pregunta: "¿Puedo hacer cambios?",
   respuesta:
-    "Sí. Antes de publicar revisamos el boceto contigo y lo ajustamos. Ya publicada, con el mantenimiento mensual nos mandas por WhatsApp los cambios menores (precios, horarios, fotos, promociones) y nosotros los hacemos.",
+    "Sí. Antes de publicar revisamos el boceto contigo y lo ajustamos. Ya publicada, con el plan mensual nos mandas por WhatsApp los cambios menores (precios, horarios, fotos, promociones) y nosotros los hacemos.",
 };
 
 /** Combos: página + otros servicios del catálogo. Sin precios hasta que el dueño los confirme. */
@@ -157,7 +157,7 @@ export const PAGINAS_SEO: PaginaSEO[] = [
       {
         pregunta: "¿Cuánto cuesta una página web?",
         respuesta:
-          "Tenemos tres paquetes de pago único (Básico, Estándar y Premium) y un mantenimiento mensual opcional. El precio depende de cuántas secciones lleva tu página y de si sumas Google Maps, redes o chatbot; te lo confirmamos por WhatsApp antes de empezar. El boceto es gratis y sin compromiso.",
+          "Tenemos tres paquetes de pago único (Básico, Estándar y Premium) y un plan mensual opcional. El precio depende de cuántas secciones lleva tu página y de si sumas Google Maps, redes o chatbot; te lo confirmamos por WhatsApp antes de empezar. El boceto es gratis y sin compromiso.",
       },
       faqTiempo,
       faqNecesito(
@@ -430,7 +430,7 @@ export const PAGINAS_SEO: PaginaSEO[] = [
       },
       {
         titulo: "Ajustes con el uso",
-        texto: "Revisamos qué preguntan tus clientes y mejoramos las respuestas con el mantenimiento mensual.",
+        texto: "Revisamos qué preguntan tus clientes y mejoramos las respuestas con el plan mensual.",
       },
     ],
     faqs: [
@@ -710,7 +710,7 @@ export const PAGINAS_SEO: PaginaSEO[] = [
       {
         pregunta: "¿El menú con QR está incluido?",
         respuesta:
-          "El menú digital con código QR viene en el paquete Premium. Con el mantenimiento mensual actualizamos precios y platillos cuando nos lo pidas por WhatsApp.",
+          "El menú digital con código QR viene en el paquete Premium. Con el plan mensual actualizamos precios y platillos cuando nos lo pidas por WhatsApp.",
       },
       faqCombo("Para restaurantes funciona bien página con menú + Google Maps, para que los horarios y el menú estén correctos en los dos lados."),
     ],

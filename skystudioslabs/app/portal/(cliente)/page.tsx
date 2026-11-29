@@ -1,6 +1,6 @@
 import { requerirCliente } from "@/lib/auth";
 import { getRepo } from "@/lib/data";
-import { PAQUETES, NOMBRE_SERVICIO, MANTENIMIENTO, type Servicio } from "@/config/precios";
+import { PAQUETES, NOMBRE_SERVICIO, PLAN_MENSUAL, type Servicio } from "@/config/precios";
 import { formatoMXN, proximoCobro } from "@/lib/crm/metricas";
 import { fechaCorta, fechaHora, hoyMX } from "@/lib/crm/fechas";
 import { sitioDelCliente, solicitudesPortal, tienePlan, vistaPortal } from "@/lib/portal/vista";
@@ -61,7 +61,7 @@ export default async function Portal() {
           <>
             <p>
               <strong>{paquete?.nombre ?? "Plan personalizado"}</strong>
-              {p.mensualidad != null ? ` · ${MANTENIMIENTO.nombre}: ${formatoMXN(p.mensualidad)}` : ""}
+              {p.mensualidad != null ? ` · ${PLAN_MENSUAL.nombre}: ${formatoMXN(p.mensualidad)}` : ""}
             </p>
             {p.servicios.length > 0 && (
               <ul className={s.lista}>

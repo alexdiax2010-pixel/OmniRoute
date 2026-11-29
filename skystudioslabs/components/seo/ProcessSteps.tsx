@@ -16,7 +16,7 @@ export const PASOS = [
   },
   {
     titulo: "Te acompañamos cada mes",
-    texto: "Con el mantenimiento mensual hacemos cambios, revisamos que todo funcione y te ayudamos por WhatsApp.",
+    texto: "Con el plan mensual hacemos cambios, revisamos que todo funcione y te ayudamos por WhatsApp.",
   },
 ] as const;
 

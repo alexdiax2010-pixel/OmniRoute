@@ -1,4 +1,4 @@
-import { PAQUETES, MANTENIMIENTO, formatoPrecio } from "@/config/precios";
+import { PAQUETES, PLAN_MENSUAL, formatoPrecio } from "@/config/precios";
 import { linkWhatsApp } from "@/config/sitio";
 import { Encabezado } from "./Encabezado";
 import s from "./seo.module.css";
@@ -42,19 +42,19 @@ export function PricingTable({ titulo = "Precios *claros*, sin letras chiquitas"
             );
           })}
         </ul>
-        <div className={`card ${s.mantenimiento}`}>
+        <div className={`card ${s.planMensual}`}>
           <div>
-            <h3 className="t-title">{MANTENIMIENTO.nombre}</h3>
+            <h3 className="t-title">{PLAN_MENSUAL.nombre}</h3>
             <p className="muted">Opcional, para que tu página siga al día.</p>
           </div>
           <ul className={s.checks}>
-            {MANTENIMIENTO.incluye.map((item) => (
+            {PLAN_MENSUAL.incluye.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
           <p className={s.precioMonto}>
-            <span className={MANTENIMIENTO.precio == null ? "placeholder" : s.precioCifra}>
-              {formatoPrecio(MANTENIMIENTO.precio)}
+            <span className={PLAN_MENSUAL.precio == null ? "placeholder" : s.precioCifra}>
+              {formatoPrecio(PLAN_MENSUAL.precio)}
             </span>{" "}
             <span className="muted">MXN al mes</span>
           </p>
