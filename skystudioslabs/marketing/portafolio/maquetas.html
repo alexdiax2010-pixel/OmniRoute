@@ -1,0 +1,176 @@
+<!doctype html>
+<!--
+  Maquetas de PROYECTOS DE MUESTRA (negocios ficticios) para el carrusel del portafolio.
+  Se abre con #id (p. ej. maquetas.html#taqueria) y render.cjs toma la captura 1280x800.
+  Uso: node marketing/portafolio/render.cjs
+-->
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Anton; src: url(../../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2); }
+@font-face { font-family: Inter; src: url(../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2); font-weight: 100 900; }
+@font-face { font-family: Bebas; src: url(fuentes/bebas-neue-latin-400-normal.woff2); }
+@font-face { font-family: Playfair; src: url(fuentes/playfair-display-latin-700-normal.woff2); font-weight: 700; }
+@font-face { font-family: Playfair; src: url(fuentes/playfair-display-latin-400-italic.woff2); font-style: italic; }
+@font-face { font-family: DMSerif; src: url(fuentes/dm-serif-display-latin-400-normal.woff2); }
+@font-face { font-family: Fraunces; src: url(fuentes/fraunces-latin-600-normal.woff2); }
+@font-face { font-family: Archivo; src: url(fuentes/archivo-black-latin-400-normal.woff2); }
+@font-face { font-family: Montserrat; src: url(fuentes/montserrat-latin-500-normal.woff2); font-weight: 500; }
+@font-face { font-family: Montserrat; src: url(fuentes/montserrat-latin-800-normal.woff2); font-weight: 800; }
+@font-face { font-family: Caveat; src: url(fuentes/caveat-latin-700-normal.woff2); }
+@font-face { font-family: Cormorant; src: url(fuentes/cormorant-garamond-latin-600-normal.woff2); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 800px; overflow: hidden; }
+body { background: var(--bg); color: var(--tx); font-family: var(--fb, Inter), sans-serif; font-size: 17px; line-height: 1.5; }
+.pag { position: relative; width: 1280px; height: 800px; overflow: hidden; }
+nav { display: flex; align-items: center; gap: 34px; padding: 26px 64px; }
+.logo { display: flex; align-items: center; gap: 12px; font-family: var(--fl, var(--fh)); font-size: 26px; letter-spacing: var(--lsl, 0); margin-right: auto; }
+.marca { width: 42px; height: 42px; border-radius: var(--rm, 12px); background: var(--ac); color: var(--acx); display: grid; place-items: center; font-family: var(--fh); font-size: 22px; }
+nav a { color: var(--mu); text-decoration: none; font-weight: 500; font-size: 16px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: var(--rb, 999px); background: var(--ac); color: var(--acx); font-weight: 700; font-size: 16px; text-decoration: none; border: 2px solid var(--ac); }
+.btn.sec { background: transparent; color: var(--tx); border-color: var(--ln); }
+nav .btn { padding: 11px 20px; }
+.wa { width: 18px; height: 18px; }
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; padding: 30px 64px 0; align-items: center; }
+.ceja { display: inline-block; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ac2, var(--ac)); margin-bottom: 18px; }
+h1 { font-family: var(--fh); font-weight: var(--fwh, 400); font-size: var(--sh, 76px); line-height: var(--lh, 1); letter-spacing: var(--lsh, -0.01em); text-transform: var(--tth, none); margin-bottom: 22px; }
+h1 em { font-style: var(--emst, normal); color: var(--ac2, var(--ac)); font-family: var(--fem, inherit); }
+.lead { color: var(--mu); font-size: 19px; max-width: 30em; margin-bottom: 30px; }
+.acciones { display: flex; gap: 14px; margin-bottom: 30px; }
+.datos { display: flex; gap: 26px; color: var(--mu); font-size: 15px; }
+.datos b { color: var(--tx); display: block; font-size: 22px; font-family: var(--fh); font-weight: var(--fwh, 400); }
+.ilus { position: relative; height: 470px; border-radius: var(--ri, 28px); background: var(--pa); overflow: hidden; }
+.ilus svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tira { position: absolute; left: 64px; right: 64px; bottom: 34px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.tar { background: var(--ca); border: 1px solid var(--ln); border-radius: var(--rc, 18px); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+.tar b { font-weight: 700; }
+.tar span { color: var(--ac2, var(--ac)); font-weight: 800; font-family: var(--fp, inherit); }
+.tar small { display: block; color: var(--mu); font-size: 14px; }
+.sello { position: absolute; font-family: Caveat; font-size: 30px; color: var(--ac); transform: rotate(-8deg); }
+</style>
+</head>
+<body>
+<div class="pag" id="pag"></div>
+<script>
+const WA = '<svg class="wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>';
+
+const M = {
+taqueria: {
+  v: { bg:'#1c0f0a', tx:'#fff4e6', mu:'#d9bfa7', ac:'#f2542d', acx:'#fff', ac2:'#ffb627', pa:'#2b1710', ca:'#2b1710', ln:'#4a2a1d', fh:'Anton', sh:'80px', lh:'.95', tth:'uppercase', rb:'10px', rm:'50%', lsl:'.02em' },
+  marca:'F', nombre:'El Fogón de Tula', links:['Menú','Sucursales','Pedidos','Contacto'], cta:'Pedir por WhatsApp',
+  ceja:'Taquería · Pachuca, Hgo.', h1:'Tacos al <em>carbón</em> como en casa', lead:'Pastor, suadero y campechanos hechos al momento. Pide para llevar o a domicilio y recoge sin hacer fila.',
+  b2:'Ver menú', datos:[['13:00–01:00','Todos los días'],['30 min','Entrega promedio'],['3','Sucursales']],
+  tira:[['Orden de pastor','5 tacos con piña','$95'],['Gringa de suadero','Tortilla de harina','$78'],['Agua de jamaica','Medio litro','$30']],
+  svg:`<circle cx="430" cy="90" r="160" fill="#f2542d" opacity=".18"/><circle cx="80" cy="430" r="120" fill="#ffb627" opacity=".14"/>
+  <g transform="translate(70 120)"><path d="M10 240 A190 190 0 0 1 390 240 Z" fill="#f5d08a"/><path d="M40 240 A160 160 0 0 1 360 240" fill="none" stroke="#e8b45f" stroke-width="10"/>
+  <circle cx="110" cy="150" r="26" fill="#7a2e12"/><circle cx="170" cy="118" r="30" fill="#8c3a17"/><circle cx="240" cy="122" r="28" fill="#7a2e12"/><circle cx="295" cy="160" r="24" fill="#8c3a17"/>
+  <circle cx="150" cy="170" r="12" fill="#ffb627"/><circle cx="215" cy="160" r="11" fill="#ffb627"/><circle cx="265" cy="185" r="10" fill="#ffb627"/>
+  <path d="M95 190 q20-30 40 0 q20-30 40 0 q20-30 40 0 q20-30 40 0 q20-30 40 0" fill="none" stroke="#4caf50" stroke-width="10" stroke-linecap="round"/>
+  <rect y="240" width="400" height="22" rx="11" fill="#e8b45f"/></g>
+  <g transform="translate(400 330) rotate(25)"><path d="M0 0 q40 -10 60 30 q-30 50 -80 40 q-10 -40 20 -70z" fill="#d62828"/><path d="M5 0 q-5 -20 10 -30" stroke="#4caf50" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+  <g transform="translate(110 360)"><circle r="42" fill="#7cb342"/><circle r="32" fill="#c5e1a5"/><path d="M0 -32 V32 M-32 0 H32 M-22 -22 L22 22 M22 -22 L-22 22" stroke="#7cb342" stroke-width="4"/></g>`
+},
+barberia: {
+  v: { bg:'#0d0d0d', tx:'#f5f1e8', mu:'#a59f93', ac:'#c9a24b', acx:'#0d0d0d', pa:'#171612', ca:'#171612', ln:'#2e2b24', fh:'Bebas', sh:'94px', lh:'.9', lsh:'.01em', rb:'4px', rm:'4px', lsl:'.08em', rc:'6px', ri:'8px' },
+  marca:'N', nombre:'NAVAJA & CO.', links:['Servicios','Barberos','Galería','Reservar'], cta:'Reservar cita',
+  ceja:'Barbería · Monterrey, N.L.', h1:'Cortes con <em>oficio</em>, no con prisa', lead:'Fade, barba con toalla caliente y afeitado clásico. Reserva tu horario en 30 segundos y llega directo a la silla.',
+  b2:'Ver precios', datos:[['10:00–21:00','Lunes a sábado'],['4','Barberos'],['45 min','Por servicio']],
+  tira:[['Corte + fade','Lavado incluido','$250'],['Barba clásica','Toalla caliente','$180'],['Combo completo','Corte y barba','$380']],
+  svg:`<rect x="0" y="0" width="100%" height="100%" fill="#171612"/>
+  <g opacity=".12" stroke="#c9a24b" stroke-width="2"><circle cx="300" cy="235" r="210" fill="none"/><circle cx="300" cy="235" r="160" fill="none"/></g>
+  <g transform="translate(150 60)"><rect x="0" y="0" width="70" height="20" rx="8" fill="#c9a24b"/><rect x="8" y="20" width="54" height="300" rx="27" fill="#f5f1e8"/>
+  <clipPath id="pole"><rect x="8" y="20" width="54" height="300" rx="27"/></clipPath>
+  <g clip-path="url(#pole)">${Array.from({length:10},(_,i)=>`<path d="M0 ${i*60-20} L80 ${i*60+40} L80 ${i*60+65} L0 ${i*60+5}z" fill="${i%2?'#1f3a93':'#c0392b'}"/>`).join('')}</g>
+  <rect x="0" y="320" width="70" height="20" rx="8" fill="#c9a24b"/></g>
+  <g transform="translate(300 150) rotate(-20)" fill="none" stroke="#c9a24b" stroke-width="10"><circle cx="0" cy="170" r="34"/><circle cx="80" cy="170" r="34"/>
+  <path d="M20 140 L150 -60 M60 140 L-70 -60" stroke-linecap="round"/></g>
+  <g transform="translate(330 340) rotate(-10)"><rect width="190" height="34" rx="6" fill="#2e2b24"/><rect x="190" y="6" width="90" height="22" rx="4" fill="#c9a24b"/><rect x="10" y="10" width="170" height="6" fill="#a59f93"/></g>`
+},
+dental: {
+  v: { bg:'#f5faff', tx:'#0b2545', mu:'#52667f', ac:'#1e7ae0', acx:'#fff', ac2:'#1e7ae0', pa:'#dcecfd', ca:'#ffffff', ln:'#d6e4f5', fh:'Montserrat', fwh:'800', sh:'68px', lh:'1.05', lsh:'-0.03em', fl:'Montserrat' },
+  marca:'S', nombre:'Sonríe Clínica Dental', links:['Tratamientos','Doctores','Precios','Ubicación'], cta:'Agendar cita',
+  ceja:'Odontología · Querétaro, Qro.', h1:'Tu sonrisa en <em>buenas manos</em>', lead:'Limpieza, ortodoncia, blanqueamiento e implantes con citas puntuales. Agenda por WhatsApp y te confirmamos el mismo día.',
+  b2:'Ver tratamientos', datos:[['Lun–Sáb','9:00 a 19:00'],['Rayos X','Digitales'],['Urgencias','Mismo día']],
+  tira:[['Limpieza dental','Con revisión','$650'],['Blanqueamiento','En consultorio','$3,200'],['Valoración','Ortodoncia','$400']],
+  svg:`<circle cx="440" cy="80" r="150" fill="#bcdcfb"/><circle cx="90" cy="420" r="110" fill="#c8f0e6"/>
+  <g transform="translate(160 90)"><path d="M140 20 C80 -10 0 10 5 100 C10 170 40 190 50 260 C58 320 70 340 90 340 C112 340 112 250 140 250 C168 250 168 340 190 340 C210 340 222 320 230 260 C240 190 270 170 275 100 C280 10 200 -10 140 20Z" fill="#fff" stroke="#1e7ae0" stroke-width="8"/>
+  <path d="M70 90 q20 -30 55 -25" fill="none" stroke="#bcdcfb" stroke-width="12" stroke-linecap="round"/></g>
+  <g fill="#1e7ae0"><path d="M470 210 l8 22 22 8 -22 8 -8 22 -8 -22 -22 -8 22 -8z"/><path d="M120 120 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z" opacity=".6"/></g>
+  <g transform="translate(380 330)"><rect width="150" height="80" rx="16" fill="#fff" stroke="#d6e4f5"/><circle cx="34" cy="40" r="16" fill="#2ec4b6"/><path d="M27 40 l5 6 10 -12" stroke="#fff" stroke-width="4" fill="none"/><rect x="60" y="28" width="70" height="8" rx="4" fill="#bcdcfb"/><rect x="60" y="44" width="50" height="8" rx="4" fill="#d6e4f5"/></g>`
+},
+taller: {
+  v: { bg:'#f4f4f0', tx:'#111', mu:'#555', ac:'#ffc400', acx:'#111', ac2:'#111', pa:'#111', ca:'#fff', ln:'#ddd', fh:'Archivo', sh:'78px', lh:'.98', tth:'uppercase', lsh:'-0.02em', rb:'6px', rm:'6px', rc:'8px', ri:'12px', fl:'Archivo' },
+  marca:'T', nombre:'TORQUE', links:['Servicios','Diagnóstico','Flotillas','Contacto'], cta:'Cotizar ahora',
+  ceja:'Taller mecánico · León, Gto.', h1:'Tu auto listo, <em style="background:#ffc400;padding:0 10px">sin sorpresas</em>', lead:'Afinación, frenos, suspensión y diagnóstico por computadora. Te mandamos fotos y presupuesto antes de tocar tu coche.',
+  b2:'Agendar servicio', datos:[['8:00–18:00','Lunes a sábado'],['Escáner','Diagnóstico'],['Garantía','En mano de obra']],
+  tira:[['Afinación mayor','4 cilindros','$1,450'],['Frenos delanteros','Balatas + revisión','$980'],['Diagnóstico','Por computadora','$350']],
+  svg:`<g opacity=".1" fill="#ffc400">${Array.from({length:14},(_,i)=>`<rect x="${i*50-100}" y="-40" width="22" height="600" transform="rotate(30 ${i*50} 200)"/>`).join('')}</g>
+  <g transform="translate(270 230)"><g fill="#ffc400">${Array.from({length:10},(_,i)=>`<rect x="-20" y="-150" width="40" height="44" rx="6" transform="rotate(${i*36})"/>`).join('')}</g>
+  <circle r="120" fill="#ffc400"/><circle r="52" fill="#111"/><circle r="30" fill="#333"/></g>
+  <g transform="translate(110 400) rotate(-40)"><rect x="0" y="-16" width="300" height="32" rx="16" fill="#e0e0e0"/><path d="M300 -40 a40 40 0 1 1 0 80 l0 -22 l-26 0 l0 -36 l26 0z" fill="#e0e0e0"/></g>`
+},
+cafe: {
+  v: { bg:'#f6efe6', tx:'#3b2618', mu:'#7d6352', ac:'#3b2618', acx:'#f6efe6', ac2:'#b5651d', pa:'#e8d9c5', ca:'#fffaf3', ln:'#e2d2bd', fh:'Fraunces', sh:'80px', lh:'1', lsh:'-0.02em', fem:'Playfair', emst:'italic' },
+  marca:'G', nombre:'Casa Grano', links:['Carta','Café de origen','Eventos','Visítanos'], cta:'Ordenar',
+  ceja:'Cafetería · Oaxaca, Oax.', h1:'Café de <em>Oaxaca</em>, tostado cada semana', lead:'Métodos de filtrado, pan dulce del día y un rincón tranquilo para trabajar. Pide tu bolsa de 250 g para llevar.',
+  b2:'Ver la carta', datos:[['7:30–21:00','Todos los días'],['Wi‑Fi','Rápido y gratis'],['Pet','Friendly']],
+  tira:[['Latte de olla','Canela y piloncillo','$62'],['V60 de origen','Pluma Hidalgo','$70'],['Concha rellena','Nata o cajeta','$38']],
+  svg:`<circle cx="420" cy="120" r="140" fill="#d9c2a3"/><circle cx="120" cy="400" r="90" fill="#cfb08a" opacity=".6"/>
+  <g transform="translate(150 140)"><path d="M0 60 h240 v40 c0 110 -50 170 -120 170 s-120 -60 -120 -170z" fill="#fffaf3" stroke="#3b2618" stroke-width="8"/>
+  <path d="M240 110 c60 0 60 90 -10 90" fill="none" stroke="#3b2618" stroke-width="12"/><ellipse cx="120" cy="64" rx="112" ry="16" fill="#6f4426"/>
+  <path d="M70 0 c-20 -30 20 -40 0 -70 M120 0 c-20 -30 20 -40 0 -70 M170 0 c-20 -30 20 -40 0 -70" fill="none" stroke="#b5651d" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+  <ellipse cx="120" cy="290" rx="170" ry="22" fill="#3b2618" opacity=".9"/></g>
+  ${[[450,330,20],[490,380,-30],[420,400,50]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><ellipse rx="22" ry="30" fill="#6f4426"/><path d="M0 -26 q-10 26 0 52" stroke="#3b2618" stroke-width="4" fill="none"/></g>`).join('')}`
+},
+estetica: {
+  v: { bg:'#fbf3f0', tx:'#4a2c2a', mu:'#8a6b66', ac:'#c8737a', acx:'#fff', ac2:'#c8737a', pa:'#f3dcd6', ca:'#fff', ln:'#efd9d2', fh:'Cormorant', sh:'86px', lh:'1', lsh:'-0.01em', fem:'Playfair', emst:'italic', fl:'Cormorant', ri:'200px 200px 28px 28px' },
+  marca:'L', nombre:'Lirio Studio', links:['Servicios','Equipo','Paquetes','Reservar'], cta:'Reservar',
+  ceja:'Estética y uñas · Puebla, Pue.', h1:'Tu momento de <em>cuidarte</em>', lead:'Color, cortes, manicura y faciales en un espacio tranquilo. Reserva en línea y recibe recordatorio por WhatsApp.',
+  b2:'Ver paquetes', datos:[['Mar–Dom','10:00 a 20:00'],['6','Especialistas'],['Novias','Paquetes']],
+  tira:[['Balayage','Incluye tratamiento','$1,900'],['Manicura gel','Diseño a elegir','$420'],['Facial hidratante','60 minutos','$750']],
+  svg:`<circle cx="300" cy="250" r="180" fill="#fbe9e4"/>
+  <g transform="translate(300 270)">${[0,1,2,3,4,5,6,7].map(i=>`<ellipse rx="44" ry="120" transform="rotate(${i*45}) translate(0 -70)" fill="${i%2?'#e7a8ad':'#c8737a'}" opacity=".85"/>`).join('')}<circle r="40" fill="#f6c9a0"/></g>
+  <path d="M80 470 C 160 380 220 420 300 470" stroke="#7aa874" stroke-width="10" fill="none"/><ellipse cx="160" cy="430" rx="40" ry="16" fill="#7aa874" transform="rotate(-30 160 430)"/>
+  <text x="330" y="110" font-family="Caveat" font-size="44" fill="#c8737a" transform="rotate(-8 330 110)">¡Agenda hoy!</text>`
+},
+veterinaria: {
+  v: { bg:'#effaf6', tx:'#0e3b33', mu:'#4c7068', ac:'#13a37f', acx:'#fff', ac2:'#ff8a3d', pa:'#cdeee3', ca:'#fff', ln:'#cfe9df', fh:'DMSerif', sh:'80px', lh:'1', lsh:'-0.01em' },
+  marca:'H', nombre:'Huellitas Vet', links:['Servicios','Estética canina','Urgencias','Contacto'], cta:'Agendar consulta',
+  ceja:'Clínica veterinaria · Mérida, Yuc.', h1:'Cuidamos a quien te <em>cuida</em>', lead:'Consultas, vacunas, cirugía y estética para perros y gatos. Urgencias con cita por WhatsApp y recordatorios de vacunas.',
+  b2:'Ver servicios', datos:[['24 h','Urgencias'],['Vacunas','Con recordatorio'],['Baño','Y corte']],
+  tira:[['Consulta general','Perros y gatos','$350'],['Vacuna múltiple','Cartilla incluida','$480'],['Baño y corte','Raza mediana','$400']],
+  svg:`<circle cx="430" cy="110" r="130" fill="#a8e2cf"/><circle cx="110" cy="410" r="100" fill="#ffd8bd"/>
+  <g transform="translate(300 260)" fill="#13a37f"><ellipse cx="0" cy="40" rx="78" ry="66"/><ellipse cx="-92" cy="-40" rx="30" ry="40"/><ellipse cx="-36" cy="-96" rx="30" ry="42"/><ellipse cx="36" cy="-96" rx="30" ry="42"/><ellipse cx="92" cy="-40" rx="30" ry="40"/></g>
+  <path d="M300 300 c-20 -20 -50 -2 -30 26 l30 26 30 -26 c20 -28 -10 -46 -30 -26z" fill="#fff"/>
+  <g transform="translate(420 360)"><rect width="140" height="70" rx="35" fill="#fff"/><circle cx="35" cy="35" r="22" fill="#ff8a3d"/><rect x="66" y="26" width="56" height="8" rx="4" fill="#cfe9df"/><rect x="66" y="40" width="40" height="8" rx="4" fill="#cfe9df"/></g>`
+},
+abogados: {
+  v: { bg:'#0f1b2d', tx:'#f2efe8', mu:'#a9b4c4', ac:'#d4b06a', acx:'#0f1b2d', pa:'#16253d', ca:'#16253d', ln:'#2a3b57', fh:'Playfair', fwh:'700', sh:'72px', lh:'1.05', lsh:'-0.01em', rb:'4px', rm:'4px', rc:'6px', ri:'6px', fl:'Playfair' },
+  marca:'A', nombre:'Arce & Morales', links:['Áreas','Equipo','Casos','Contacto'], cta:'Primera consulta',
+  ceja:'Despacho jurídico · CDMX', h1:'Asesoría legal <em style="font-style:italic">clara</em> y a tiempo', lead:'Derecho familiar, civil, mercantil y laboral. Te explicamos tu caso sin tecnicismos y te decimos cuánto cuesta desde el inicio.',
+  b2:'Áreas de práctica', datos:[['Lun–Vie','9:00 a 18:00'],['4','Áreas de práctica'],['En línea','O presencial']],
+  tira:[['Divorcio','Voluntario','Consultar'],['Contratos','Revisión y redacción','Consultar'],['Laboral','Despidos y finiquitos','Consultar']],
+  svg:`<g stroke="#d4b06a" stroke-width="2" opacity=".15" fill="none">${Array.from({length:8},(_,i)=>`<circle cx="300" cy="235" r="${60+i*40}"/>`).join('')}</g>
+  <g transform="translate(300 90)" fill="none" stroke="#d4b06a" stroke-width="8" stroke-linecap="round"><path d="M0 0 V300 M-80 300 H80 M-150 50 H150"/>
+  <path d="M-150 50 L-200 170 M-150 50 L-100 170 M150 50 L100 170 M150 50 L200 170"/><path d="M-210 170 a60 30 0 0 0 120 0z M90 170 a60 30 0 0 0 120 0z" fill="#d4b06a" opacity=".9"/>
+  <circle cx="0" cy="-10" r="14" fill="#d4b06a"/></g>`
+},
+};
+
+const id = (location.hash || '#taqueria').slice(1);
+const m = M[id];
+for (const [k, v] of Object.entries(m.v)) document.documentElement.style.setProperty('--' + k, v);
+document.getElementById('pag').innerHTML = `
+<nav><div class="logo"><span class="marca">${m.marca}</span>${m.nombre}</div>${m.links.map(l => `<a>${l}</a>`).join('')}<a class="btn">${WA}${m.cta}</a></nav>
+<section class="hero"><div><span class="ceja">${m.ceja}</span><h1>${m.h1}</h1><p class="lead">${m.lead}</p>
+<div class="acciones"><a class="btn">${WA}Escríbenos</a><a class="btn sec">${m.b2}</a></div>
+<div class="datos">${m.datos.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div></div>
+<div class="ilus"><svg viewBox="0 0 600 470" preserveAspectRatio="xMidYMid slice">${m.svg}</svg></div></section>
+<div class="tira">${m.tira.map(([a, b, c]) => `<div class="tar"><div><b>${a}</b><small>${b}</small></div><span>${c}</span></div>`).join('')}</div>`;
+document.fonts.ready.then(() => { window.LISTO = true; });
+window.IDS = Object.keys(M);
+</script>
+</body>
+</html>

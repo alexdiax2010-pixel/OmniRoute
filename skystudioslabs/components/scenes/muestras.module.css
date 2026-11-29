@@ -1,0 +1,175 @@
+/* Proyectos de muestra: dos filas que se desplazan de lado en sentidos opuestos.
+   SOLO 3 tamaños de fuente: var(--fs-display) / var(--fs-title) / var(--fs-body). */
+.muestras {
+  position: relative;
+  margin: 0 calc(-1 * var(--gutter)) 72px;
+  overflow: hidden;
+  scroll-margin-top: 110px;
+}
+.encabezado {
+  max-width: var(--maxw);
+  margin: 0 auto 28px;
+  padding: 0 var(--gutter);
+  display: grid;
+  gap: 12px;
+}
+.ceja {
+  color: var(--c-orange);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+
+/* Fila con desvanecido en las orillas */
+.fila {
+  --vel: 70s;
+  padding: 18px 0 22px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.pista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  animation: desplazar var(--vel) linear infinite;
+}
+.reversa { --vel: 80s; }
+.reversa .pista { animation-direction: reverse; }
+.fila:hover .pista,
+.fila:focus-within .pista { animation-play-state: paused; }
+@keyframes desplazar {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 14px)); }
+}
+
+/* Tarjeta: flota suave y se levanta al pasar el cursor */
+.tarjeta {
+  flex: none;
+  width: 440px;
+  animation: flotar 7s ease-in-out infinite;
+}
+.tarjeta:nth-child(3n + 2) { animation-delay: -2.3s; }
+.tarjeta:nth-child(3n) { animation-delay: -4.6s; }
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.marco {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  overflow: hidden;
+  transition: transform 0.5s var(--ease-out, cubic-bezier(0.2, 0.8, 0.2, 1)), box-shadow 0.5s, border-color 0.5s;
+}
+.tarjeta:hover .marco {
+  transform: translateY(-10px) rotate(-1.2deg) scale(1.03);
+  border-color: var(--c-ember);
+  box-shadow: 0 34px 80px -30px rgba(var(--k-rgb-255-74-28, 255, 74, 28), 0.65);
+}
+.reversa .tarjeta:hover .marco { transform: translateY(-10px) rotate(1.2deg) scale(1.03); }
+/* Destello que cruza la tarjeta */
+.marco::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.tarjeta:hover .marco::after { transform: translateX(120%); transition: transform 0.9s ease; }
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--c-line);
+  background: var(--c-bg-2);
+}
+.barra i { width: 10px; height: 10px; border-radius: 50%; background: var(--c-line); }
+.barra i:first-child { background: var(--c-ember); }
+.barra span {
+  margin-left: 10px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--c-surface);
+  color: var(--c-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.captura { overflow: hidden; aspect-ratio: 16 / 10; }
+.captura img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 1.2s var(--ease-out, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+.tarjeta:hover .captura img { transform: scale(1.08) translateY(-2%); }
+.pie {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px 16px;
+}
+.giro {
+  color: var(--c-orange);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+.idea { color: var(--c-muted); }
+.cta {
+  max-width: var(--maxw);
+  margin: 18px auto 0;
+  padding: 0 var(--gutter);
+  text-align: center;
+}
+
+/* Aparece al entrar en pantalla (navegadores con animaciones ligadas al scroll) */
+@supports (animation-timeline: view()) {
+  .encabezado,
+  .fila,
+  .cta {
+    animation: aparecer linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+  .reversa { animation-name: aparecerDer; }
+  .fila:not(.reversa) { animation-name: aparecerIzq; }
+}
+@keyframes aparecer { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes aparecerIzq { from { opacity: 0; transform: translateX(-80px); } to { opacity: 1; transform: none; } }
+@keyframes aparecerDer { from { opacity: 0; transform: translateX(80px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 700px) {
+  .tarjeta { width: 300px; }
+  .pista { gap: 18px; }
+  @keyframes desplazar {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-50% - 9px)); }
+  }
+}
+
+/* Sin movimiento: se desliza con el dedo y sin copias */
+@media (prefers-reduced-motion: reduce) {
+  .pista,
+  .tarjeta,
+  .encabezado,
+  .fila,
+  .cta { animation: none !important; }
+  .fila {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-inline: var(--gutter);
+  }
+  .tarjeta { scroll-snap-align: start; }
+  .tarjeta[aria-hidden="true"] { display: none; }
+  .marco, .captura img, .marco::after { transition: none; }
+}
