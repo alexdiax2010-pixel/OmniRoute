@@ -294,11 +294,10 @@
   .visor { width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; margin: 0; }
 }
 
-/* Sin movimiento: se desliza con el dedo y sin copias */
+/* Con "reducir movimiento" la franja SIGUE moviéndose, solo más lenta y sin flotar ni saltos. */
 @media (prefers-reduced-motion: reduce) {
-  .pista, .tarjeta, .encabezado, .fila, .cta, .visor[open], .funciones li { animation: none !important; }
-  .fila { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-mask-image: none; mask-image: none; padding-inline: var(--gutter); }
-  .tarjeta { scroll-snap-align: start; }
-  .tarjeta[aria-hidden="true"] { display: none; }
+  .fila .pista { animation-duration: 160s !important; animation-iteration-count: infinite !important; }
+  .tarjeta, .encabezado, .fila, .cta, .visor[open], .funciones li { animation: none !important; }
+  .marco:hover, .marco:focus-visible { transform: none; }
   .marco, .captura img, .marco::after, .play { transition: none; }
 }

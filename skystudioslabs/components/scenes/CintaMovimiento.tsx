@@ -24,21 +24,22 @@ function Linea({ palabras }: { palabras: string[] }) {
 /**
  * Cinta de movimiento continuo: dos franjas cruzadas que avanzan en sentidos contrarios.
  * Al hacer scroll se aceleran y siguen la dirección del scroll (vuelven solas a su ritmo).
- * Con "reducir movimiento" se quedan quietas. El texto real está una vez para lectores de pantalla.
+ * Nunca se detienen (con "reducir movimiento" van más lentas y sin acelerones). El texto real está una vez para lectores de pantalla.
  */
 export function CintaMovimiento() {
   const a = useRef<HTMLDivElement>(null);
   const b = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Nunca se detiene. Con "reducir movimiento" va más lenta y sin acelerones ni inclinación.
+    const suave = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let x = 0;
     let impulso = 0;
     let dir = 1;
     let ultimoY = window.scrollY;
     let visible = true;
     let raf = 0;
-    const base = 0.6; // px por cuadro
+    const base = suave ? 0.35 : 0.6; // px por cuadro
 
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
     if (a.current?.parentElement) io.observe(a.current.parentElement);
@@ -47,7 +48,7 @@ export function CintaMovimiento() {
       const d = window.scrollY - ultimoY;
       ultimoY = window.scrollY;
       if (d !== 0) dir = d > 0 ? 1 : -1;
-      impulso = Math.max(-40, Math.min(40, impulso + d * 0.15));
+      if (!suave) impulso = Math.max(-40, Math.min(40, impulso + d * 0.15));
     };
     window.addEventListener("scroll", alScroll, { passive: true });
 

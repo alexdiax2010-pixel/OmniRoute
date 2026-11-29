@@ -69,5 +69,5 @@
 @keyframes girar { to { transform: rotate(360deg); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .pista, .estrella { animation: none; }
+  .franja .estrella { animation-duration: 16s !important; animation-iteration-count: infinite !important; }
 }
