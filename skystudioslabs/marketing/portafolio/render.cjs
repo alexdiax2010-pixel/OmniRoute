@@ -1,4 +1,5 @@
-// Captura las maquetas de proyectos de muestra (negocios ficticios) en WebP 1280x800.
+// Captura la primera pantalla de cada proyecto de muestra (negocios ficticios) en WebP 1280x800.
+// Fuente única: public/muestras/demo.html (la misma página animada que se ve en la ventana del portafolio).
 // Uso: node marketing/portafolio/render.cjs  → public/portafolio/muestras/<id>.webp
 const { chromium } = require("playwright");
 const { execFileSync } = require("node:child_process");
@@ -6,7 +7,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 
-const html = path.join(__dirname, "maquetas.html");
+const html = path.resolve(__dirname, "../../public/muestras/demo.html");
 const salida = path.resolve(__dirname, "../../public/portafolio/muestras");
 fs.mkdirSync(salida, { recursive: true });
 
@@ -16,7 +17,7 @@ fs.mkdirSync(salida, { recursive: true });
   await p.goto("file://" + html);
   const ids = await p.evaluate(() => window.IDS);
   for (const id of ids) {
-    await p.goto("file://" + html + "#" + id);
+    await p.goto("file://" + html + "#" + id + "&captura");
     await p.reload();
     await p.waitForFunction(() => window.LISTO === true);
     const png = path.join(os.tmpdir(), `muestra-${id}.png`);
