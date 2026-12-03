@@ -10,7 +10,7 @@ import { SceneRedes } from "@/components/scenes/SceneRedes";
 import { SceneChatbot } from "@/components/scenes/SceneChatbot";
 import { SceneProceso } from "@/components/scenes/SceneProceso";
 import { SceneConstelacion } from "@/components/scenes/SceneConstelacion";
-import { ScenePrecios } from "@/components/scenes/ScenePrecios";
+import { SceneCursos } from "@/components/scenes/SceneCursos";
 import { SceneCierre } from "@/components/scenes/SceneCierre";
 import { SceneOrchestrator } from "@/components/scenes/SceneOrchestrator";
 import s from "@/components/scenes/scenes.module.css";
@@ -52,7 +52,7 @@ export default async function HomePage() {
       <SceneChatbot />
       <SceneProceso />
       <SceneConstelacion activos={activos} />
-      <ScenePrecios />
+      <SceneCursos />
       <SceneCierre />
       <SceneOrchestrator />
     </div>

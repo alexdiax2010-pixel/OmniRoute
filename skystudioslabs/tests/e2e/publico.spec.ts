@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 
-const ESCENAS = ["intro", "problema", "tachado", "web", "maps", "redes", "chatbot", "proceso", "constelacion", "precios", "cierre"];
+const ESCENAS = ["intro", "problema", "tachado", "web", "maps", "redes", "chatbot", "proceso", "constelacion", "cursos", "cierre"];
 
 const progreso = (page: Page) => page.evaluate(() => (window as unknown as { __skyProgress?: number }).__skyProgress ?? -1);
 

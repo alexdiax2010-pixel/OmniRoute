@@ -5,6 +5,7 @@ import type { MetadataRoute } from "next";
 import type { Sitio } from "@/lib/types";
 import { resolverHost } from "@/lib/hosts";
 import { RUTAS_SEO } from "./paginas";
+import { RUTAS_CURSOS } from "@/config/cursos";
 import { urlSubdominio } from "./url";
 
 /** Rutas que nunca deben rastrearse en el dominio principal. */
@@ -28,6 +29,12 @@ export function construirSitemap(sitios: Sitio[], siteUrl: string, root: string,
       url: `${base}${ruta}`,
       lastModified: ahora,
       changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...RUTAS_CURSOS.map((ruta) => ({
+      url: `${base}${ruta}`,
+      lastModified: ahora,
+      changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
   ];
