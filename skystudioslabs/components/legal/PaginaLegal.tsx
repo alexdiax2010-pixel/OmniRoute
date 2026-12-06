@@ -17,5 +17,7 @@ export function PaginaLegal({ ceja, titulo, children }: { ceja: string; titulo: 
 
 /** Muestra el valor o, si aún es un marcador tipo "[MI_CORREO]", el marcador resaltado. */
 export function Dato({ valor }: { valor: string }) {
-  return /^\[.*\]$/.test(valor) ? <span className="placeholder">{valor}</span> : <>{valor}</>;
+  if (/^\[.*\]$/.test(valor)) return <span className="placeholder">{valor}</span>;
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor)) return <a href={`mailto:${valor}`}>{valor}</a>;
+  return <>{valor}</>;
 }

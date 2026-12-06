@@ -9,9 +9,9 @@ export const SITIO = {
   whatsapp: "524492889487",
   /** Teléfono para llamadas (formato internacional sin "+"). */
   telefono: "523330282202",
-  correo: "[MI_CORREO]",
+  correo: "alexdiax2010@gmail.com",
   /** Domicilio del responsable de los datos (lo pide la ley de datos personales en el aviso de privacidad). */
-  domicilio: "[MI_DOMICILIO]",
+  domicilio: "Andador Mayapan 3418",
   pais: "MX",
   /** Zona que atendemos (schema.org areaServed). */
   area: "México",
