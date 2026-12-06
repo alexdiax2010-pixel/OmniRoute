@@ -9,7 +9,6 @@ import { Hl } from "./Hl";
 import { Encabezado } from "./Encabezado";
 import { ExampleShowcase } from "./ExampleShowcase";
 import { ProcessSteps } from "./ProcessSteps";
-import { PricingTable } from "./PricingTable";
 import { ReviewsPlaceholder } from "./ReviewsPlaceholder";
 import { FAQ } from "./FAQ";
 import { WhatsAppCTA } from "./WhatsAppCTA";
@@ -49,9 +48,6 @@ export function PlantillaSEO({ slug }: { slug: string }) {
             <a className="btn btn-primary" href={wa} target="_blank" rel="noopener noreferrer">
               <IconoWhatsApp />
               Boceto gratis por WhatsApp
-            </a>
-            <a className="btn btn-ghost" href="#precios">
-              Ver precios
             </a>
           </div>
         </div>
@@ -104,9 +100,6 @@ export function PlantillaSEO({ slug }: { slug: string }) {
       </section>
 
       <ProcessSteps />
-      <PricingTable
-        titulo={p.tipo === "giro" ? "Precios para tu *página*" : "Precios *claros*, sin letras chiquitas"}
-      />
       <ReviewsPlaceholder />
       <FAQ faqs={p.faqs} />
 

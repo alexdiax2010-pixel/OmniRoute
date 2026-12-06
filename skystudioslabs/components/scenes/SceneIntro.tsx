@@ -56,8 +56,8 @@ export function SceneIntro() {
               <a className="btn btn-primary" href="#contacto">
                 Pide tu boceto gratis
               </a>
-              <a className="btn btn-ghost" href="#precios">
-                Ver paquetes
+              <a className="btn btn-ghost" href="/cursos">
+                Ver cursos
               </a>
             </div>
           </div>

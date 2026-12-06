@@ -34,7 +34,8 @@ const SCENES: Record<string, { build: Builder; length: (mobile: boolean) => numb
   chatbot: { build: buildChatbot, length: () => 150 },
   proceso: { build: buildProceso, length: (m) => (m ? 360 : 300) },
   constelacion: { build: buildConstelacion, length: () => 110 },
-  precios: { build: buildPrecios, length: () => 80 },
+  // "cursos" reemplaza a la escena de precios: misma animación de tarjetas en cadena.
+  cursos: { build: buildPrecios, length: () => 80 },
   cierre: { build: buildCierre, length: () => 70 },
 };
 
