@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   description:
     "Páginas web, Google Maps, redes sociales y chatbots para negocios de todo México. Pide tu boceto gratis.",
   verification: verificacion(),
+  icons: { apple: "/icons/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = {

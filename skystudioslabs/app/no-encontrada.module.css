@@ -1,0 +1,8 @@
+/* Página 404. SOLO var(--fs-display) / var(--fs-title) / var(--fs-body). */
+.pagina { position: relative; min-height: 100vh; overflow: hidden; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 48px var(--gutter); text-align: center; }
+.brillo { width: 620px; height: 620px; left: 50%; top: 45%; transform: translate(-50%, -50%); }
+.marca { position: relative; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display), sans-serif; letter-spacing: 0.04em; }
+.sol { width: 28px; height: 28px; }
+.cifra { position: relative; line-height: 0.9; background: linear-gradient(90deg, var(--c-ember), var(--c-orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pagina > h1, .pagina > p { position: relative; max-width: 34em; }
+.botones { position: relative; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px; }

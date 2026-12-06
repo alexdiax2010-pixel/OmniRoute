@@ -187,3 +187,12 @@ describe("metadatos y schema extra", () => {
     expect(re.test("taller-ramirez.skystudioslabs.com")).toBe(false);
   });
 });
+
+describe("páginas legales en el sitemap", () => {
+  it("incluye aviso de privacidad y términos", async () => {
+    const { construirSitemap } = await import("@/lib/seo/sitemap");
+    const urls = construirSitemap([], "https://skystudioslabs.com", "skystudioslabs.com").map((e) => e.url);
+    expect(urls).toContain("https://skystudioslabs.com/aviso-de-privacidad");
+    expect(urls).toContain("https://skystudioslabs.com/terminos-y-condiciones");
+  });
+});

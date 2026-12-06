@@ -1,0 +1,10 @@
+/* Páginas legales: lectura cómoda. SOLO var(--fs-display) / var(--fs-title) / var(--fs-body). */
+.legal { padding: 140px 0 96px; }
+.legal .cuerpo { max-width: 760px; margin: 0 auto; display: grid; gap: 18px; }
+.ceja { color: var(--c-orange); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; }
+.cuerpo h2 { margin-top: 28px; }
+.cuerpo ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; color: var(--c-muted); }
+.cuerpo p { color: var(--c-muted); }
+.cuerpo strong { color: var(--c-text); }
+.cuerpo a { color: var(--c-orange); }
+.fecha { color: var(--c-muted); border-top: 1px solid var(--c-line); padding-top: 18px; margin-top: 18px; }

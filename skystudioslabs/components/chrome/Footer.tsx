@@ -97,6 +97,10 @@ export function Footer() {
         <p>
           © {anio} {SITIO.nombre}. México.
         </p>
+        <nav aria-label="Legal" className={s.footerLegal}>
+          <Link href="/aviso-de-privacidad">Aviso de privacidad</Link>
+          <Link href="/terminos-y-condiciones">Términos y condiciones</Link>
+        </nav>
         <p>Hecho en México para negocios de todo el país.</p>
       </div>
     </footer>

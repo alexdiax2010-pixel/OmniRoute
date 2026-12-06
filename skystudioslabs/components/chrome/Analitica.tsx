@@ -2,8 +2,10 @@
 
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 import { Analytics, type BeforeSendEvent } from "@vercel/analytics/next";
+import s from "./cookies.module.css";
 
 /** ID de medición de Google Analytics 4 (G-XXXXXXX). No es secreto: se pone en Vercel como NEXT_PUBLIC_GA_ID. */
 const GA_ID = (process.env.NEXT_PUBLIC_GA_ID ?? "").trim();
@@ -23,19 +25,46 @@ function esPrivada(url: string) {
 }
 
 type Gtag = (...args: unknown[]) => void;
+type Permiso = "si" | "no" | null;
+const CLAVE = "sky-cookies";
+
+function leerPermiso(): Permiso {
+  try {
+    const v = localStorage.getItem(CLAVE);
+    return v === "si" || v === "no" ? v : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Analítica del sitio público:
  * · Vercel Web Analytics (sin cookies): se activa con un clic en el panel de Vercel → Analytics.
  * · Google Analytics 4 (opcional): solo carga si existe NEXT_PUBLIC_GA_ID. Registra como eventos
  *   los clics a WhatsApp y a llamar, y el envío del formulario de boceto (las conversiones que importan).
+ *   Usa cookies, así que primero se pide permiso con un aviso; sin "Aceptar" Google no carga.
  */
 export function Analitica() {
   const ruta = usePathname() ?? "/";
   const privada = PRIVADA.test(ruta);
+  const [permiso, setPermiso] = useState<Permiso>(null);
+  const [listo, setListo] = useState(false);
+  useEffect(() => {
+    setPermiso(leerPermiso());
+    setListo(true);
+  }, []);
+  const decidir = (v: "si" | "no") => {
+    try {
+      localStorage.setItem(CLAVE, v);
+    } catch {
+      /* sin almacenamiento: vale solo para esta visita */
+    }
+    setPermiso(v);
+  };
+  const conGA = GA_VALIDO && !privada && permiso === "si";
 
   useEffect(() => {
-    if (!GA_VALIDO || privada) return;
+    if (!conGA) return;
     const gtag = () => (window as unknown as { gtag?: Gtag }).gtag;
     const alClic = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
@@ -54,12 +83,28 @@ export function Analitica() {
       document.removeEventListener("click", alClic, true);
       document.removeEventListener("submit", alEnviar, true);
     };
-  }, [ruta, privada]);
+  }, [ruta, conGA]);
 
   return (
     <>
       <Analytics beforeSend={(e: BeforeSendEvent) => (esPrivada(e.url) ? null : e)} />
-      {GA_VALIDO && !privada && (
+      {GA_VALIDO && !privada && listo && permiso === null && (
+        <div className={s.aviso} role="region" aria-label="Aviso de cookies">
+          <p>
+            Usamos cookies de Google Analytics para saber cómo se usa el sitio y mejorarlo. ¿Nos das permiso?{" "}
+            <Link href="/aviso-de-privacidad">Aviso de privacidad</Link>
+          </p>
+          <div className={s.botones}>
+            <button type="button" className="btn btn-ghost" onClick={() => decidir("no")}>
+              Rechazar
+            </button>
+            <button type="button" className="btn btn-primary" onClick={() => decidir("si")}>
+              Aceptar
+            </button>
+          </div>
+        </div>
+      )}
+      {conGA && (
         <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
           <Script id="ga4" strategy="afterInteractive">

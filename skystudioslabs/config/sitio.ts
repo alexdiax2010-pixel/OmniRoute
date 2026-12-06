@@ -10,6 +10,8 @@ export const SITIO = {
   /** Teléfono para llamadas (formato internacional sin "+"). */
   telefono: "523330282202",
   correo: "[MI_CORREO]",
+  /** Domicilio del responsable de los datos (lo pide la ley de datos personales en el aviso de privacidad). */
+  domicilio: "[MI_DOMICILIO]",
   pais: "MX",
   /** Zona que atendemos (schema.org areaServed). */
   area: "México",
