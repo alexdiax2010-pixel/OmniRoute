@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { display, sans } from "./fonts";
 import { siteUrl } from "@/lib/seo/url";
+import { Analitica } from "@/components/chrome/Analitica";
 import "./globals.css";
 
 /**
@@ -32,7 +33,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es-MX" className={`${display.variable} ${sans.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analitica />
+      </body>
     </html>
   );
 }

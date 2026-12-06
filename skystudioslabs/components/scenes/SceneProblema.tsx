@@ -13,7 +13,7 @@ export function SceneProblema() {
           <div className={`${s.inner} ${s.split}`}>
             <div className={s.copy}>
               <h2 id="problema-titulo" className="t-title" data-split>
-                Tu negocio es bueno. ¿Pero te <em className="hl">encuentran</em>?
+                Tu negocio es bueno. ¿Pero te <em className="hl">encuentran</em> en Google?
               </h2>
               <p className="muted" data-anim>
                 Hoy la gente busca en Google antes de salir de casa. Búsquedas como “{BUSQUEDAS[0]}” o “

@@ -22,7 +22,7 @@ export function ScenePrecios() {
           <div className={s.inner}>
             <p className={`t-body ${s.label}`} data-anim>Paquetes</p>
             <h2 id="precios-titulo" className="t-title" data-split>
-              Precios <em className="hl">claros</em>, sin letras chiquitas
+              Precios <em className="hl">claros</em> de páginas web, sin letras chiquitas
             </h2>
             <p className="muted" data-anim style={{ marginTop: 16 }}>
               Pago único por tu página y, si quieres, un plan mensual. Antes de todo: tu boceto es gratis.

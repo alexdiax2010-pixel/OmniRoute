@@ -14,7 +14,7 @@ export function SceneRedes() {
             <div className={s.copy}>
               <p className={`t-body ${s.label}`} data-anim>Servicio 3 · Redes sociales</p>
               <h2 id="redes-titulo" className="t-title" data-split>
-                Redes que <em className="hl">trabajan</em> por ti
+                Redes sociales que <em className="hl">trabajan</em> por ti
               </h2>
               <p className="muted" data-anim>
                 Un plan de publicaciones con diseños que se ven profesionales, para que tu negocio se mantenga

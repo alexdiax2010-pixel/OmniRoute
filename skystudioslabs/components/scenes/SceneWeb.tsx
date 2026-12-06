@@ -12,7 +12,7 @@ export function SceneWeb() {
             <div className={s.copy}>
               <p className={`t-body ${s.label}`} data-anim>Servicio 1 · Página web</p>
               <h2 id="web-titulo" className="t-title" data-split>
-                Páginas que <em className="hl">venden</em>
+                Páginas web que <em className="hl">venden</em>
               </h2>
               <p className="muted" data-anim>
                 Una página clara, rápida y hecha para celular, con tus servicios, fotos, horarios y un botón de

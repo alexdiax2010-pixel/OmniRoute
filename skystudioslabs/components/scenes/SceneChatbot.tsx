@@ -19,7 +19,7 @@ export function SceneChatbot() {
             <div className={s.copy}>
               <p className={`t-body ${s.label}`} data-anim>Servicio 4 · Chatbot</p>
               <h2 id="chatbot-titulo" className="t-title" data-split>
-                Un chatbot que <em className="hl hl--blue">responde</em> a las 3 AM
+                Un chatbot de WhatsApp que <em className="hl hl--blue">responde</em> a las 3 AM
               </h2>
               <p className="muted" data-anim>
                 Tu WhatsApp contesta preguntas frecuentes, horarios y citas aunque estés dormido o atendiendo a
