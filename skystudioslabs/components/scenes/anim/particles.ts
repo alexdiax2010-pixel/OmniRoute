@@ -27,8 +27,8 @@ export function createParticleText(
   let data = new Float32Array(0);
   let count = 0;
   const ctx = canvas.getContext("2d");
-  const colorA = tokenColor("--c-ember", "#ff4a1c");
-  const colorB = tokenColor("--c-orange", "#ff8a2a");
+  const colorA = tokenColor("--c-ember", "#ff5a00");
+  const colorB = tokenColor("--c-orange", "#ff7a2e");
 
   function init() {
     if (!ctx) return;

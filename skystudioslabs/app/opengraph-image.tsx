@@ -27,8 +27,8 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "flex-end",
           padding: "72px 80px",
-          background: "#050505",
-          color: "#f4f1ec",
+          background: "#121212",
+          color: "#f7f7f7",
           position: "relative",
           fontFamily: anton ? "Anton" : "sans-serif",
         }}
@@ -53,10 +53,10 @@ export default async function Image() {
             height: 130,
             borderTopLeftRadius: 130,
             borderTopRightRadius: 130,
-            background: "linear-gradient(135deg, #ff8a2a, #ff4a1c)",
+            background: "linear-gradient(135deg, #ff7a2e, #ff5a00)",
           }}
         />
-        <div style={{ position: "absolute", right: 120, top: 186, width: 340, height: 10, borderRadius: 5, background: "#f4f1ec" }} />
+        <div style={{ position: "absolute", right: 120, top: 186, width: 340, height: 10, borderRadius: 5, background: "#f7f7f7" }} />
         <div style={{ display: "flex", fontSize: 150, lineHeight: 0.9, textTransform: "uppercase", letterSpacing: -1 }}>
           SKY STUDIOS LABS
         </div>

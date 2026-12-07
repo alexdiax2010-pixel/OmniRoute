@@ -149,7 +149,7 @@ export function buildChatbot(kit: Kit, section: HTMLElement, tl: gsap.core.Timel
   tl.fromTo(proxy, { m: START }, { m: END, duration: 1.6, ease: "power1.inOut", immediateRender: false, onUpdate: render }, CHAIN);
   if (minHand) tl.fromTo(minHand, { rotation: START * 6, svgOrigin: "50 50" }, { rotation: END * 6, svgOrigin: "50 50", duration: 1.6, ease: "power1.inOut" }, "<");
   if (hourHand) tl.fromTo(hourHand, { rotation: START * 0.5, svgOrigin: "50 50" }, { rotation: END * 0.5, svgOrigin: "50 50", duration: 1.6, ease: "power1.inOut" }, "<");
-  if (clock) tl.to(clock, { filter: `drop-shadow(0 0 30px ${tokenColor("--c-electric", "#2f6bff")})`, duration: 0.4 }, CHAIN);
+  if (clock) tl.to(clock, { filter: `drop-shadow(0 0 30px ${tokenColor("--c-electric", "#6b6b6b")})`, duration: 0.4 }, CHAIN);
   cameraOut(tl, camera);
 
   if (bubbles.length) {

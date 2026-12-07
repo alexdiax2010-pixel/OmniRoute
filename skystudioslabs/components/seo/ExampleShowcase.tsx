@@ -61,7 +61,7 @@ const PAGINAS: Record<"web" | "dentista" | "taller" | "barberia" | "restaurante"
     cta: "Escríbenos",
     tarjetas: ["Servicios", "Galería", "Ubicación"],
     fondo: "#0d0d0f",
-    texto: "#f4f1ec",
+    texto: "#f7f7f7",
     tenue: "#3a3a42",
     acento: "#ff6a24",
     textoCta: "#140700",
@@ -89,7 +89,7 @@ const PAGINAS: Record<"web" | "dentista" | "taller" | "barberia" | "restaurante"
     cta: "Cotiza por WhatsApp",
     tarjetas: ["Frenos", "Afinación", "Suspensión"],
     fondo: "#111316",
-    texto: "#f4f1ec",
+    texto: "#f7f7f7",
     tenue: "#2e3238",
     acento: "#f59e0b",
     textoCta: "#1a1000",
@@ -235,11 +235,11 @@ function MaquetaMaps() {
         <circle key={`${x}-${y}`} cx={x} cy={y} r="9" fill="#5b6778" />
       ))}
       <g transform="translate(560 120)">
-        <path d="M0 0c-26 0-44 20-44 42 0 30 44 70 44 70s44-40 44-70C44 20 26 0 0 0z" fill="#ff4a1c" />
+        <path d="M0 0c-26 0-44 20-44 42 0 30 44 70 44 70s44-40 44-70C44 20 26 0 0 0z" fill="#ff5a00" />
         <circle cx="0" cy="42" r="15" fill="#140700" />
       </g>
       <rect x="40" y="290" width="470" height="240" rx="18" fill="#141417" stroke="#26262b" />
-      <text className={s.svgTitulo} x="68" y="350" fill="#f4f1ec">
+      <text className={s.svgTitulo} x="68" y="350" fill="#f7f7f7">
         Tu Negocio
       </text>
       {[0, 1, 2, 3, 4].map((i) => (
@@ -277,8 +277,8 @@ function MaquetaMaps() {
 
 function MaquetaRedes() {
   const tiles = [
-    { t: "Promo", a: "#ff4a1c", b: "#ff8a2a" },
-    { t: "Nuevo", a: "#2f6bff", b: "#7fa6ff" },
+    { t: "Promo", a: "#ff5a00", b: "#ff7a2e" },
+    { t: "Nuevo", a: "#6b6b6b", b: "#b5b5b5" },
     { t: "Tips", a: "#16a34a", b: "#4ade80" },
     { t: "Equipo", a: "#9333ea", b: "#c084fc" },
     { t: "Hoy", a: "#e11d48", b: "#fb7185" },
@@ -290,7 +290,7 @@ function MaquetaRedes() {
       <BarraNavegador url="instagram.com/tunegocio" />
       <defs>
         <linearGradient id="ex-redes-anillo" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="#ff8a2a" />
+          <stop offset="0" stopColor="#ff7a2e" />
           <stop offset="0.5" stopColor="#e1306c" />
           <stop offset="1" stopColor="#833ab4" />
         </linearGradient>
@@ -302,8 +302,8 @@ function MaquetaRedes() {
         ))}
       </defs>
       <circle cx="90" cy="124" r="46" fill="none" stroke="url(#ex-redes-anillo)" strokeWidth="5" />
-      <circle cx="90" cy="124" r="38" fill="#ff4a1c" opacity="0.85" />
-      <text className={s.svgTexto} x="160" y="106" fill="#f4f1ec" fontWeight="700">
+      <circle cx="90" cy="124" r="38" fill="#ff5a00" opacity="0.85" />
+      <text className={s.svgTexto} x="160" y="106" fill="#f7f7f7" fontWeight="700">
         Tu Negocio
       </text>
       <rect x="160" y="120" width="260" height="9" rx="4.5" fill="#3a3a42" />
@@ -336,7 +336,7 @@ function MaquetaChatbot() {
       <rect x="0" y="0" width="800" height="560" fill="#0d0d0f" />
       <rect x="60" y="20" width="320" height="520" rx="36" fill="#0b141a" stroke="#26262b" strokeWidth="2" />
       <path d="M60 56a36 36 0 0 1 36-36h248a36 36 0 0 1 36 36v34H60z" fill={gris} />
-      <circle cx="104" cy="58" r="18" fill="#ff4a1c" />
+      <circle cx="104" cy="58" r="18" fill="#ff5a00" />
       <text className={s.svgTexto} x="132" y="56" fill="#e9edef" fontWeight="700">
         Tu Negocio
       </text>
@@ -373,7 +373,7 @@ function MaquetaChatbot() {
       <circle cx="338" cy="504" r="20" fill="#00a884" />
       <path d="M330 496 348 504 330 512 333 504z" fill="#0b141a" />
 
-      <text className={s.svgTitulo} x="430" y="190" fill="#f4f1ec">
+      <text className={s.svgTitulo} x="430" y="190" fill="#f7f7f7">
         Responde
       </text>
       <text className={s.svgTitulo} x="430" y="240" fill="#ff6a24">
@@ -390,7 +390,7 @@ function MaquetaChatbot() {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <text className={s.svgTexto} x="472" y={306 + i * 52} fill="#f4f1ec">
+          <text className={s.svgTexto} x="472" y={306 + i * 52} fill="#f7f7f7">
             {l}
           </text>
         </g>

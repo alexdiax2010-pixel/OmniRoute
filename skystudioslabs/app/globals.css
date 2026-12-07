@@ -8,20 +8,41 @@
   --fs-title: 44px;
   --fs-body: 18px;
 
-  --c-bg: #050505;
-  --c-bg-2: #0d0d0f;
-  --c-surface: #141417;
-  --c-line: #26262b;
-  --c-text: #f4f1ec;
-  --c-muted: #a8a39b;
-  --c-ember: #ff4a1c;     /* rojo brasa */
-  --c-orange: #ff8a2a;    /* naranja */
-  --c-electric: #2f6bff;  /* azul eléctrico */
-  --c-electric-2: #7fa6ff;
+  /* Paleta de marca: naranja neón protagonista + negro, gris grafito y blanco */
+  --c-bg: #121212;          /* negro */
+  --c-bg-2: #171717;
+  --c-surface: #1c1c1c;
+  --c-line: #2c2c2c;
+  --c-graphite: #6b6b6b;    /* gris grafito */
+  --c-text: #f7f7f7;        /* blanco */
+  --c-muted: #a3a3a3;       /* grafito aclarado: legible sobre negro (AA) */
+  --c-ember: #ff5a00;       /* naranja neón */
+  --c-orange: #ff7a2e;      /* naranja neón aclarado (degradados) */
+  --c-electric: #6b6b6b;    /* acento secundario: gris grafito */
+  --c-electric-2: #b5b5b5;
   --c-ok: #3ddc84;
 
-  --glow-ember: radial-gradient(closest-side, rgba(255, 74, 28, 0.55), rgba(255, 138, 42, 0.18) 55%, transparent 100%);
-  --glow-electric: radial-gradient(closest-side, rgba(47, 107, 255, 0.5), rgba(47, 107, 255, 0.12) 55%, transparent 100%);
+  --glow-ember: radial-gradient(closest-side, rgba(255, 90, 0, 0.55), rgba(255, 122, 46, 0.18) 55%, transparent 100%);
+  --glow-electric: radial-gradient(closest-side, rgba(247, 247, 247, 0.14), rgba(107, 107, 107, 0.08) 55%, transparent 100%);
+
+  /* Colores sueltos usados en módulos (var(--k-…, respaldo)), alineados a la paleta */
+  --k-rgb-255-74-28: 255, 90, 0;
+  --k-rgb-255-138-42: 255, 122, 46;
+  --k-rgb-255-106-32: 255, 106, 20;
+  --k-rgb-47-107-255: 255, 90, 0;
+  --k-rgb-127-166-255: 181, 181, 181;
+  --k-rgb-5-5-5: 18, 18, 18;
+  --k-rgb-13-13-15: 23, 23, 23;
+  --k-rgb-20-20-23: 28, 28, 28;
+  --k-rgb-38-38-43: 44, 44, 44;
+  --k-f4f1ec: #f7f7f7;
+  --k-1f4fd1: #3a3a3a;
+  --k-0a1020: #121212;
+  --k-2c3c66: #2c2c2c;
+  --k-3f5fb0: #6b6b6b;
+  --k-101a33: #1f1f1f;
+  --k-0b1226: #1a1a1a;
+  --k-10131c: #121212;
 
   --radius: 14px;
   --gutter: clamp(16px, 4vw, 48px);
@@ -84,7 +105,7 @@ a { color: inherit; }
   -webkit-text-fill-color: transparent;
   padding-right: 0.06em;
 }
-.hl--blue { background: linear-gradient(90deg, var(--c-electric), var(--c-electric-2)); -webkit-background-clip: text; background-clip: text; }
+.hl--blue { background: linear-gradient(90deg, var(--c-text), var(--c-electric)); -webkit-background-clip: text; background-clip: text; }
 
 /* ---------- Máscaras para revelados ---------- */
 .mask-line { display: block; overflow: hidden; padding-bottom: 0.06em; }
