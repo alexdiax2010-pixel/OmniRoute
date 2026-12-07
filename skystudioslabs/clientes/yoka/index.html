@@ -9,6 +9,8 @@
 <meta property="og:title" content="YŌKA — PushRoll, wraps & cream sandos">
 <meta property="og:description" content="Sushi en tubo, wraps a tu gusto y cream sandos en la Colonia Americana, Guadalajara.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="./img/pushroll.webp">
+<link rel="preload" as="image" href="./img/pushroll.webp">
 <meta name="theme-color" content="#e3201b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,7 +70,7 @@
     <div class="semillas" aria-hidden="true"></div>
     <div class="hero-texto">
       <p class="ceja revelar">Colonia Americana · Guadalajara</p>
-      <h1 id="hero-titulo" class="titulo-xl" data-palabras>Dale pa’ arriba… <span class="sub">y disfruta</span></h1>
+      <h1 id="hero-titulo" class="titulo-hero" data-palabras>Sushi en tubo. <span class="sub">Dale pa’ arriba y disfruta.</span></h1>
       <p class="hero-sub revelar">El sushi viene en tubo, el wrap lo armas tú y el postre es un cream sando. Pasa por el tuyo a Plaza Namora.</p>
       <div class="botones revelar">
         <a class="btn btn-claro iman" href="#menu">Ver el menú</a>
@@ -76,14 +78,11 @@
       </div>
     </div>
 
-    <div class="hero-tubo" aria-hidden="true">
-      <div class="tubo" data-tubo style="--rollo:#d8352a;--relleno:#f6c445">
-        <div class="tubo-rollo"><span class="rollo-capa"></span></div>
-        <div class="tubo-cuerpo"><span class="tubo-marca">YŌKA</span><span class="tubo-vert">PUSHROLL</span></div>
-        <div class="tubo-palo"></div>
-      </div>
-      <p class="tubo-dedo">☝️ Dale pa’ arriba</p>
-    </div>
+    <figure class="hero-foto" data-parallax>
+      <img src="./img/pushroll.webp" width="1080" height="1350" alt="Un PushRoll de salmón y aguacate saliendo de su tubo" fetchpriority="high">
+      <figcaption class="chip chip-sabor"><span>Sabor del momento</span><b data-sabor-actual>Osaka Roll</b></figcaption>
+      <span class="chip chip-num" aria-hidden="true"><b>10</b> sabores</span>
+    </figure>
 
     <span class="rayas rayas-hero" aria-hidden="true"><b></b><b></b><b></b></span>
   </section>
@@ -133,8 +132,11 @@
     <div class="caja sabores-enc">
       <p class="ceja revelar">10 sabores</p>
       <h2 id="sabores-titulo" class="titulo" data-palabras>¿Cuál va a ser tu <em>primero</em>?</h2>
-      <p class="lead revelar">Desliza la fila con el dedo y toca un sabor para verlo subir.</p>
+      <p class="lead revelar">Desliza la fila con el dedo para ver los 10.</p>
     </div>
+    <figure class="caja sabores-foto revelar" data-parallax>
+      <img src="./img/sabores.webp" width="1680" height="945" alt="Seis PushRolls de sabores distintos, cada uno en su tubo" loading="lazy">
+    </figure>
     <div class="fila" data-franja data-sentido="1" data-segundos="70" data-rapida>
       <ul class="fila-pista" data-sabores></ul>
     </div>
@@ -144,6 +146,7 @@
   <section class="wraps" id="wraps" aria-labelledby="wraps-titulo">
     <div class="caja wraps-caja">
       <div>
+        <figure class="foto foto-wrap revelar"><img src="./img/wrap.webp" width="1200" height="900" alt="Wrap partido a la mitad con pollo, aguacate y verduras" loading="lazy"></figure>
         <p class="ceja revelar">Wraps</p>
         <h2 id="wraps-titulo" class="titulo" data-palabras>¿Y si esta vez tú decides qué <em>lleva</em>?</h2>
         <p class="lead revelar">Cuando el menú ya viene armado siempre terminas pidiendo “quítale esto, agrégale aquello”. Aquí armas tu wrap como quieras.</p>
@@ -164,17 +167,17 @@
       <h2 id="antojos-titulo" class="titulo" data-palabras>La mejor manera de empezar y <em>terminar</em> tu pedido</h2>
       <div class="antojos-rejilla">
         <article class="antojo revelar" style="--fondo:#fde9c8">
-          <div class="antojo-arte gyoza" aria-hidden="true"><i></i><i></i><i></i></div>
+          <figure class="antojo-foto"><img src="./img/gyozas.webp" width="900" height="900" alt="Gyozas doradas con salsa" loading="lazy"></figure>
           <p class="ceja">Para empezar</p>
           <h3>Gyozas</h3>
         </article>
         <article class="antojo revelar" style="--fondo:#dff3d6">
-          <div class="antojo-arte edamame" aria-hidden="true"><i></i><i></i><i></i></div>
+          <figure class="antojo-foto"><img src="./img/edamames.webp" width="900" height="900" alt="Tazón de edamames con sal" loading="lazy"></figure>
           <p class="ceja">Para empezar</p>
           <h3>Edamames</h3>
         </article>
         <article class="antojo antojo-ancho revelar" style="--fondo:#fbe0e4">
-          <div class="antojo-arte sando" aria-hidden="true"><i></i><b></b><i></i></div>
+          <figure class="antojo-foto"><img src="./img/sando.webp" width="1200" height="800" alt="Cream sando de fresa partido a la mitad" loading="lazy"></figure>
           <p class="ceja">Para terminar</p>
           <h3>Cream sandos</h3>
           <p>El postre de la casa: pan suave y mucha crema.</p>
@@ -239,7 +242,7 @@
   <!-- ============ CIERRE ============ -->
   <section class="cierre" aria-labelledby="cierre-titulo">
     <div class="semillas" aria-hidden="true"></div>
-    <h2 id="cierre-titulo" class="titulo-xl" data-palabras>Dale pa’ arriba ☝️</h2>
+    <h2 id="cierre-titulo" class="titulo-xl" data-palabras>Dale pa’ arriba</h2>
     <p class="hero-sub revelar">PushRoll, wraps &amp; cream sandos. Ven a probar YŌKA.</p>
     <a class="btn btn-claro iman revelar" href="#ubicacion">Cómo llegar</a>
   </section>

@@ -22,21 +22,14 @@
     { n: 'Shibuya', fondo: '#fbd9c6', rollo: '#f6f3ec', relleno: '#e9a64a' }
   ];
 
-  function tuboHTML(s) {
-    return '<div class="tubo tubo-chico" style="--rollo:' + s.rollo + ';--relleno:' + s.relleno + '">' +
-      '<div class="tubo-rollo' + (s.ajonjoli ? ' ajonjoli' : '') + '"><span class="rollo-capa"></span></div>' +
-      '<div class="tubo-cuerpo"><span class="tubo-marca">YŌKA</span><span class="tubo-vert">PUSHROLL</span></div>' +
-      '<div class="tubo-palo"></div></div>';
-  }
-
   var lista = document.querySelector('[data-sabores]');
   if (lista) {
     var html = '';
     SABORES.forEach(function (s, i) {
       html += '<li class="sabor" style="--fondo:' + s.fondo + '">' +
-        '<button type="button" class="sabor-btn" aria-label="' + s.n + ' Roll: toca para verlo subir">' +
+        '<button type="button" class="sabor-btn" aria-label="' + s.n + ' Roll">' +
         '<span class="sabor-num">' + String(i + 1).padStart(2, '0') + '</span>' +
-        '<span class="sabor-nombre">' + s.n + ' Roll</span>' + tuboHTML(s) + '</button></li>';
+        '<span class="sabor-nombre">' + s.n + '<small>Roll</small></span><span class="sabor-bolas"><i style="background:' + s.rollo + '"></i><i style="background:' + s.relleno + '"></i></span><span class="sabor-mas">PushRoll</span></button></li>';
     });
     lista.innerHTML = html;
   }
@@ -159,37 +152,35 @@
   }
   document.querySelectorAll('[data-franja]').forEach(franja);
 
-  /* ---------- Toca un sabor: el rollo sube ---------- */
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('.sabor-btn');
-    if (!b) return;
-    b.classList.remove('arriba'); void b.offsetWidth; b.classList.add('arriba');
-  });
-
-  /* ---------- Tubo del hero: cambia de sabor y sube con el scroll ---------- */
-  var tubo = document.querySelector('[data-tubo]');
-  var hero = document.querySelector('.hero');
-  if (tubo && hero) {
+  /* ---------- Sabor del momento (rota) ---------- */
+  var actual = document.querySelector('[data-sabor-actual]');
+  if (actual) {
     var k = 0;
     setInterval(function () {
       if (document.hidden) return;
       k = (k + 1) % SABORES.length;
-      tubo.classList.add('cambia');
-      setTimeout(function () {
-        tubo.style.setProperty('--rollo', SABORES[k].rollo);
-        tubo.style.setProperty('--relleno', SABORES[k].relleno);
-        hero.style.setProperty('--sabor', '"' + SABORES[k].n + ' Roll"');
-        tubo.classList.remove('cambia');
-      }, 260);
-    }, 2400);
-    var raf = 0;
-    function alScroll() {
-      raf = 0;
-      var p = Math.max(0, Math.min(1, window.scrollY / (hero.offsetHeight * 0.8)));
-      tubo.style.setProperty('--empuje', p.toFixed(3));
-    }
-    window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(alScroll); }, { passive: true });
-    alScroll();
+      actual.classList.add('cambia');
+      setTimeout(function () { actual.textContent = SABORES[k].n + ' Roll'; actual.classList.remove('cambia'); }, 280);
+    }, 2600);
+  }
+
+  /* ---------- Parallax suave de las fotos ---------- */
+  var paralajes = Array.prototype.slice.call(document.querySelectorAll('[data-parallax] img'));
+  if (!reduce && paralajes.length) {
+    var pend = 0;
+    var mover = function () {
+      pend = 0;
+      var vh = window.innerHeight;
+      paralajes.forEach(function (img) {
+        var r = img.parentNode.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var p = (r.top + r.height / 2 - vh / 2) / vh;
+        img.style.transform = 'translate3d(0,' + (p * -40).toFixed(1) + 'px,0) scale(1.1)';
+      });
+    };
+    window.addEventListener('scroll', function () { if (!pend) pend = requestAnimationFrame(mover); }, { passive: true });
+    window.addEventListener('resize', mover);
+    mover();
   }
 
   /* ---------- Arma tu wrap: los pasos se encienden en secuencia ---------- */
