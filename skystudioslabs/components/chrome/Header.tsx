@@ -6,6 +6,7 @@ import { NavDetails } from "./NavDetails";
 import s from "./chrome.module.css";
 
 const ANCLAS = [
+  { href: "/proyectos", texto: "Proyectos" },
   { href: "/cursos", texto: "Cursos" },
   { href: "/#proceso", texto: "Proceso" },
   { href: "/#clientes", texto: "Clientes" },

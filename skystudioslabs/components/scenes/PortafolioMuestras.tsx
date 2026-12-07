@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { MUESTRAS, demoMuestra, funcionesDe, imagenMuestra, type Muestra } from "@/config/muestras";
+import Link from "next/link";
+import { MUESTRAS, funcionesDe, imagenMuestra, type Muestra } from "@/config/muestras";
+import { PantallaDemo } from "@/components/proyectos/PantallaDemo";
 import { linkWhatsApp } from "@/config/sitio";
 import { useFranjaInfinita } from "./useFranjaInfinita";
 import s from "./muestras.module.css";
@@ -34,38 +36,6 @@ function Tarjeta({ m, i, abrir, oculta }: { m: Muestra; i: number; abrir: (i: nu
         </span>
       </button>
     </li>
-  );
-}
-
-/** Pantalla de la demo: escritorio (1280×800 escalado) o teléfono (ancho real) según el espacio. */
-function Pantalla({ m }: { m: Muestra }) {
-  const caja = useRef<HTMLDivElement>(null);
-  const [medida, setMedida] = useState<{ w: number; h: number } | null>(null);
-  useEffect(() => {
-    const el = caja.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([e]) => setMedida({ w: e.contentRect.width, h: e.contentRect.height }));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  const escritorio = medida ? medida.w >= 600 : true;
-  const escala = medida && escritorio ? medida.w / 1280 : 1;
-  return (
-    <div ref={caja} className={`${s.pantalla} ${escritorio ? s.pantallaPc : s.pantallaTel}`}>
-      {medida && (
-        <iframe
-          key={m.id}
-          src={demoMuestra(m.id)}
-          title={`Demostración animada de la página de ${m.nombre}`}
-          tabIndex={-1}
-          style={
-            escritorio
-              ? { width: 1280, height: 800, transform: `scale(${escala})` }
-              : { width: medida.w, height: medida.h }
-          }
-        />
-      )}
-    </div>
   );
 }
 
@@ -119,6 +89,9 @@ export function PortafolioMuestras() {
       </div>
 
       <p className={s.cta}>
+        <Link className="btn btn-ghost" href="/proyectos">
+          Ver todos los proyectos
+        </Link>
         <a className="btn btn-primary" href={linkWhatsApp("Hola, vi los proyectos de muestra y quiero un boceto gratis de mi página.")}>
           Quiero un boceto gratis
         </a>
@@ -140,7 +113,7 @@ export function PortafolioMuestras() {
                 <i />
                 <span>Demo en vivo · {m.nombre}</span>
               </div>
-              <Pantalla m={m} />
+              <PantallaDemo m={m} />
             </div>
             <div className={s.visorInfo}>
               <p className={s.ceja}>

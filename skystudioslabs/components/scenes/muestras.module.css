@@ -177,7 +177,10 @@
   max-width: var(--maxw);
   margin: 10px auto 0;
   padding: 0 var(--gutter);
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
 /* Ventana con la demo */
@@ -212,10 +215,6 @@
   align-self: start;
   box-shadow: 0 30px 80px -40px rgba(var(--k-rgb-255-74-28, 255, 74, 28), 0.6);
 }
-.pantalla { position: relative; overflow: hidden; background: var(--c-bg-2); }
-.pantallaPc { aspect-ratio: 16 / 10; }
-.pantallaTel { height: min(62dvh, 640px); }
-.pantalla iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; }
 .visorInfo { display: grid; gap: 14px; align-content: start; padding: 8px 8px 8px 0; }
 .visorSub {
   margin-top: 6px;

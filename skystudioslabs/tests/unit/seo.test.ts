@@ -196,3 +196,13 @@ describe("páginas legales en el sitemap", () => {
     expect(urls).toContain("https://skystudioslabs.com/terminos-y-condiciones");
   });
 });
+
+describe("proyectos de muestra en el sitemap", () => {
+  it("incluye la galería y una página por proyecto", async () => {
+    const { construirSitemap } = await import("@/lib/seo/sitemap");
+    const { MUESTRAS } = await import("@/config/muestras");
+    const urls = construirSitemap([], "https://skystudioslabs.com", "skystudioslabs.com").map((e) => e.url);
+    expect(urls).toContain("https://skystudioslabs.com/proyectos");
+    for (const m of MUESTRAS) expect(urls).toContain(`https://skystudioslabs.com/proyectos/${m.id}`);
+  });
+});

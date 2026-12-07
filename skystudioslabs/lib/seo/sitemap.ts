@@ -7,6 +7,7 @@ import { resolverHost } from "@/lib/hosts";
 import { RUTAS_SEO } from "./paginas";
 import { RUTAS_CURSOS } from "@/config/cursos";
 import { RUTAS_LEGALES } from "@/config/legal";
+import { MUESTRAS } from "@/config/muestras";
 import { urlSubdominio } from "./url";
 
 /** Rutas que nunca deben rastrearse en el dominio principal. */
@@ -37,6 +38,13 @@ export function construirSitemap(sitios: Sitio[], siteUrl: string, root: string,
       lastModified: ahora,
       changeFrequency: "weekly" as const,
       priority: 0.8,
+    })),
+    { url: `${base}/proyectos`, lastModified: ahora, changeFrequency: "monthly" as const, priority: 0.6 },
+    ...MUESTRAS.map((m) => ({
+      url: `${base}/proyectos/${m.id}`,
+      lastModified: ahora,
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
     })),
     ...RUTAS_LEGALES.map((ruta) => ({
       url: `${base}${ruta}`,

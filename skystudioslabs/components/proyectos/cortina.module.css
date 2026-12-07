@@ -1,0 +1,39 @@
+.cortina {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+  overflow: hidden;
+}
+.entrando { pointer-events: auto; }
+
+/* Hoja más ancha y alta que la pantalla: sus bordes curvos quedan fuera al cubrir. */
+.hoja {
+  position: absolute;
+  left: -15%;
+  width: 130%;
+  height: 140vh;
+  top: -20vh;
+  background: var(--c-ember);
+  will-change: transform, border-radius;
+}
+
+/* Estado final de cada fase = posición base (si no hay animación, igual queda bien). */
+.entrando .hoja {
+  transform: translateY(0);
+  border-radius: 0;
+  animation: subir 620ms cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+.saliendo .hoja {
+  transform: translateY(-150vh);
+  animation: salir 620ms cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+@keyframes subir {
+  from { transform: translateY(150vh); border-radius: 50% 50% 0 0 / 30vh 30vh 0 0; }
+  to { transform: translateY(0); border-radius: 50% 50% 0 0 / 0 0 0 0; }
+}
+@keyframes salir {
+  from { transform: translateY(0); border-radius: 0 0 50% 50% / 0 0 0 0; }
+  to { transform: translateY(-150vh); border-radius: 0 0 50% 50% / 0 0 30vh 30vh; }
+}

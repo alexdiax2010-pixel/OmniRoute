@@ -1,0 +1,4 @@
+.pantalla { position: relative; overflow: hidden; background: var(--c-bg-2); }
+.pc { aspect-ratio: 16 / 10; }
+.tel { height: min(62dvh, 640px); }
+.pantalla iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; }
