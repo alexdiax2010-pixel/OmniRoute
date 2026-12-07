@@ -21,7 +21,7 @@ export interface Kit {
   maxScale: number;
   /** Funciones a ejecutar al revertir (restaurar textos que no maneja GSAP, destruir canvas…). */
   cleanups: Array<() => void>;
-  /** Avisar cambio de escena (golpe de sonido sincronizado). */
+  /** Avisar cambio de escena. */
   onScene: (name: string) => void;
 }
 

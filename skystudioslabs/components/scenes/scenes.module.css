@@ -1051,32 +1051,6 @@
   margin-top: 20px;
 }
 
-/* ---------- Botón de sonido ---------- */
-.soundBtn {
-  position: fixed;
-  left: max(16px, env(safe-area-inset-left));
-  bottom: max(16px, env(safe-area-inset-bottom));
-  z-index: 60;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--c-line);
-  background: rgba(var(--k-rgb-13-13-15, 13,13,15), 0.85);
-  color: var(--c-text);
-  cursor: pointer;
-  backdrop-filter: blur(6px);
-}
-.soundBtn[aria-pressed="true"] {
-  border-color: var(--c-orange);
-}
-.soundBtn svg {
-  width: 20px;
-  height: 20px;
-}
-
 /* Contactos del cierre: enlaces WhatsApp / Llamar con objetivo táctil ≥ 44px. */
 .contactosCierre a {
   display: inline-flex;
