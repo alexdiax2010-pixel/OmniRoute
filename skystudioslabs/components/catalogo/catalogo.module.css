@@ -1,0 +1,59 @@
+/* Panel de catálogo (portal del cliente y CRM). Móvil primero. */
+.panel { display: grid; gap: 16px; }
+.card { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: 14px; padding: 18px; display: grid; gap: 14px; }
+.cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.etiqueta { color: var(--c-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; margin: 0; }
+.muted { color: var(--c-muted); margin: 0; }
+.ok { color: var(--c-ok); margin: 0; }
+.error { color: var(--c-ember); margin: 0; }
+
+.form { display: grid; gap: 14px; }
+.fila2 { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .fila2 { grid-template-columns: 1fr 1fr; } }
+.campo { display: grid; gap: 6px; }
+.campo > span { font-weight: 700; color: var(--c-muted); }
+.campo small { color: var(--c-muted); }
+.input, .textarea, .select {
+  width: 100%; background: var(--c-bg-2); color: var(--c-text); border: 1px solid var(--c-line);
+  border-radius: 10px; padding: 12px; font-size: inherit; font-family: inherit;
+}
+.textarea { min-height: 90px; resize: vertical; }
+.input:focus, .textarea:focus, .select:focus { border-color: var(--c-orange); outline: none; }
+.check { display: flex; gap: 10px; align-items: center; font-weight: 700; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--c-orange); }
+
+.fotoCampo { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; }
+.fotoVista { width: 96px; aspect-ratio: 4 / 5; border-radius: 10px; background: var(--c-bg-2) center / cover no-repeat; border: 1px dashed var(--c-line); display: grid; place-items: center; color: var(--c-muted); text-align: center; overflow: hidden; }
+.fotoVista img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px;
+  border-radius: 999px; border: 0; font-weight: 800; font-size: inherit; cursor: pointer; text-decoration: none;
+  background: linear-gradient(90deg, var(--c-ember), var(--c-orange)); color: #140700;
+}
+.btn:disabled { opacity: 0.6; cursor: progress; }
+.btnSec {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 16px;
+  border-radius: 999px; border: 1px solid var(--c-line); background: transparent; color: var(--c-text);
+  font-weight: 700; font-size: inherit; cursor: pointer;
+}
+.btnSec:hover { border-color: var(--c-orange); }
+.btnPeligro { composes: btnSec; color: var(--c-ember); }
+.acciones { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.item { border: 1px solid var(--c-line); border-radius: 12px; background: var(--c-bg-2); overflow: hidden; }
+.itemFila { display: grid; grid-template-columns: 72px 1fr; gap: 14px; padding: 12px; align-items: center; }
+.miniatura { width: 72px; aspect-ratio: 4 / 5; border-radius: 8px; object-fit: cover; background: var(--c-surface); display: block; }
+.sinFoto { width: 72px; aspect-ratio: 4 / 5; border-radius: 8px; background: var(--c-surface); display: grid; place-items: center; color: var(--c-muted); text-align: center; }
+.itemInfo { display: grid; gap: 4px; min-width: 0; }
+.itemNombre { font-weight: 800; margin: 0; overflow-wrap: anywhere; }
+.itemMeta { color: var(--c-muted); margin: 0; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--c-line); font-weight: 700; }
+.badgeOculto { composes: badge; color: var(--c-ember); border-color: currentColor; }
+.editar { border-top: 1px solid var(--c-line); }
+.editar > summary { cursor: pointer; padding: 12px; font-weight: 700; color: var(--c-orange); list-style: none; }
+.editar > summary::-webkit-details-marker { display: none; }
+.editar[open] > summary { border-bottom: 1px solid var(--c-line); }
+.editarCuerpo { padding: 14px 12px 16px; display: grid; gap: 14px; }
+.vacio { text-align: center; padding: 28px 12px; border: 1px dashed var(--c-line); border-radius: 12px; }

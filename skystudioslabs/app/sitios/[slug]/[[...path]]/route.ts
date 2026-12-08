@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import { catalogoDelSitio, conCatalogo } from "@/lib/catalogo/servir";
 import { getRepo } from "@/lib/data";
 import { normalizarHost } from "@/lib/hosts";
 import {
@@ -50,12 +51,13 @@ export async function GET(request: NextRequest, { params }: Ctx) {
     ? `https://${sitio.dominio_propio}`
     : urlRaiz(`${sitio.slug}.${root.replace(/^https?:\/\//, "")}`);
 
+  const catalogo = conCatalogo(await catalogoDelSitio(sitio, segmentos));
   return servirArchivo({
     carpeta: sitio.carpeta,
     segmentos,
     prefijo,
     root,
-    transformarHtml: (html, rel) => inyectarCanonical(html, `${origenCanonico}/${rutaCanonica(rel)}`),
+    transformarHtml: (html, rel) => catalogo(inyectarCanonical(html, `${origenCanonico}/${rutaCanonica(rel)}`)),
     cabecerasExtra: porRespaldo ? { "x-robots-tag": "noindex" } : undefined,
   });
 }

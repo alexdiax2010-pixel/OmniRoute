@@ -11,6 +11,7 @@ import {
   rootDominio,
   servirArchivo,
 } from "@/lib/sitios/servir";
+import { catalogoDelSitio, conCatalogo } from "@/lib/catalogo/servir";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -36,12 +37,13 @@ export async function GET(request: NextRequest, { params }: Ctx) {
   if (estado === "expirado") return respuestaExpirada(root);
   if (estado !== "ok") return respuestaNoEncontrado();
 
+  const catalogo = conCatalogo(await catalogoDelSitio(sitio, segmentos));
   return servirArchivo({
     carpeta: sitio.carpeta,
     segmentos,
     prefijo: `/${sitio.slug}/`,
     root,
-    transformarHtml: (html) => inyectarFranja(inyectarNoindex(html)),
+    transformarHtml: (html) => catalogo(inyectarFranja(inyectarNoindex(html))),
     cabecerasExtra: { "x-robots-tag": "noindex, nofollow" },
   });
 }

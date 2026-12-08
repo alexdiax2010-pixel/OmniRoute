@@ -31,6 +31,7 @@ export default defineConfig({
       NEXT_PUBLIC_SITE_URL: `http://${ROOT}`,
       SKY_ALLOW_LOCAL_STORE: "1",
       SKY_DATA_FILE: ".data/e2e.json",
+      SKY_CATALOGO_FILE: ".data/e2e-catalogo.json",
       ADMIN_EMAILS: "admin@sky.test",
       SKY_SECRET: "e2e-secret-no-usar-en-produccion",
       ADMIN_CODIGO: "Codigo-E2E-2026",

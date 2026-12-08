@@ -1,4 +1,4 @@
-/* FORJA — movimiento (vanilla, sin dependencias). Mismo lenguaje que skystudioslabs.com:
+/* PUNTO CLUB — movimiento (vanilla, sin dependencias). Mismo lenguaje que skystudioslabs.com:
    intro, títulos palabra por palabra, revelados, cinta infinita que se arrastra con impulso,
    parallax, botones magnéticos y cursor con etiqueta. */
 (function () {
@@ -20,6 +20,62 @@
     setTimeout(cerrarIntro, 2200);
     ['click', 'wheel', 'keydown', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, cerrarIntro, { once: true, passive: true }); });
   }
+
+  /* ---------- Catálogo real (lo inyecta el servidor desde el panel del cliente) ---------- */
+  (function () {
+    var datos = document.getElementById('sky-catalogo');
+    var lista = document.querySelector('[data-productos]');
+    if (!datos || !lista) return;
+    var items;
+    try { items = JSON.parse(datos.textContent || '[]'); } catch (e) { return; }
+    if (!Array.isArray(items) || !items.length) return;
+    var NOMBRE = { sport: 'Sport', lifestyle: 'Lifestyle' };
+    function precio(n) {
+      try { return new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n); } catch (e) { return '$' + n; }
+    }
+    function el(tag, clase, texto) {
+      var n = document.createElement(tag);
+      if (clase) n.className = clase;
+      if (texto != null) n.textContent = texto;
+      return n;
+    }
+    var frag = document.createDocumentFragment();
+    items.forEach(function (p) {
+      if (!p || typeof p.nombre !== 'string') return;
+      var linea = p.linea === 'lifestyle' ? 'lifestyle' : 'sport';
+      var li = el('li', 'producto revelar');
+      li.setAttribute('data-tipo', linea);
+      var a = el('a', 'producto-foto');
+      a.href = '#comprar';
+      a.setAttribute('data-cursor', 'Pedir');
+      var foto = typeof p.foto === 'string' ? p.foto : '';
+      if (/^https?:\/\//.test(foto) || /^\/[^/]/.test(foto)) {
+        var img = el('img');
+        img.src = foto; img.alt = p.nombre; img.loading = 'lazy'; img.width = 900; img.height = 900;
+        a.appendChild(img);
+      } else {
+        a.appendChild(el('span', 'producto-sinfoto', p.marca || 'PUNTO CLUB'));
+      }
+      a.appendChild(el('span', 'etiqueta', NOMBRE[linea]));
+      li.appendChild(a);
+      var info = el('div', 'producto-info');
+      if (p.marca) info.appendChild(el('p', 'producto-marca', p.marca));
+      info.appendChild(el('h3', null, p.nombre));
+      if (typeof p.precio === 'number') {
+        info.appendChild(el('p', 'precio precio-real', precio(p.precio)));
+      } else {
+        info.appendChild(el('p', 'precio pendiente', 'Precio por confirmar'));
+      }
+      if (Array.isArray(p.tallas) && p.tallas.length) info.appendChild(el('p', 'producto-tallas', 'Tallas: ' + p.tallas.join(' · ')));
+      li.appendChild(info);
+      frag.appendChild(li);
+    });
+    if (!frag.childNodes.length) return;
+    lista.innerHTML = '';
+    lista.appendChild(frag);
+    var nota = document.querySelector('[data-nota-catalogo]');
+    if (nota) nota.textContent = 'Pregunta por existencias y tallas por WhatsApp: te confirmamos al momento.';
+  })();
 
   /* ---------- Títulos palabra por palabra ---------- */
   document.querySelectorAll('[data-palabras]').forEach(function (el) {

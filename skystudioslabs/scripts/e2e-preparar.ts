@@ -4,6 +4,7 @@
  *   2. npm run sembrar:demo
  *   3. npm run crm:importar -- data/crm-prospectos.ejemplo.json
  *   4. liga el prospecto Ganado (cliente@sky.test) al sitio taller-demo (prospecto_id), para el portal
+ *   5. le crea la propuesta "forja" (página con catálogo) y vacía el catálogo local (SKY_CATALOGO_FILE)
  * Después, el script de package.json corre `next build`.
  * Sólo toca el almacén local; nunca corre con Supabase configurado.
  */
@@ -21,6 +22,8 @@ if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANO
 }
 
 rmSync(archivo, { force: true });
+process.env.SKY_CATALOGO_FILE ??= ".data/e2e-catalogo.json";
+rmSync(path.resolve(raiz, process.env.SKY_CATALOGO_FILE), { force: true });
 console.log(`• Borrado ${path.relative(raiz, archivo)}`);
 
 function npm(...args: string[]) {
@@ -48,3 +51,7 @@ if (!idCliente || !sitio) {
 }
 await repo.guardarSitio({ ...sitio, prospecto_id: idCliente });
 console.log(`✓ taller-demo ligado al prospecto ${idCliente} (cliente@sky.test)`);
+
+const expira = new Date(Date.now() + 30 * 86400_000).toISOString().slice(0, 10);
+await repo.guardarSitio({ slug: "forja", tipo: "propuesta", prospecto_id: idCliente, carpeta: "forja", dominio_propio: null, activo: true, expira });
+console.log("✓ propuesta forja (con catálogo) ligada al mismo prospecto");

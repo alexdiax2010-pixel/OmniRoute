@@ -12,6 +12,7 @@ import { carpetaDeBoceto, linkWa } from "@/lib/crm/texto";
 import { leerNotaPortal } from "@/lib/crm/notas";
 import { urlCliente, urlPropuesta } from "@/lib/crm/enlaces";
 import { carpetaExiste } from "@/lib/crm/carpetas";
+import { sitioConCatalogo } from "@/lib/catalogo/sitio";
 import { agregarNotaAccion, crearPropuesta, guardarDatos, guardarVenta, invitarPortal, moverEtapa, publicarSitio } from "../../acciones";
 import { Copiar } from "../../_componentes/Copiar";
 import { Redactor } from "../../_componentes/Redactor";
@@ -329,6 +330,13 @@ export default async function Detalle({ params }: { params: Promise<{ id: string
               );
             })}
           </ul>
+        )}
+        {sitioConCatalogo(sitios, p.id) && (
+          <p style={{ marginBottom: 12 }}>
+            <Link className={s.btn} href={`/admin/catalogo/${encodeURIComponent(p.id)}`}>
+              Administrar catálogo de productos
+            </Link>
+          </p>
         )}
         <div className={s.grid2}>
           <FormResultado accion={crearPropuesta} boton="Crear propuesta" primario>

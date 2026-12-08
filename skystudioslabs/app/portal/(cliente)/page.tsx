@@ -6,6 +6,8 @@ import { fechaCorta, fechaHora, hoyMX } from "@/lib/crm/fechas";
 import { sitioDelCliente, solicitudesPortal, tienePlan, vistaPortal } from "@/lib/portal/vista";
 import { urlCliente } from "@/lib/crm/enlaces";
 import { PedirCambio } from "./_componentes/PedirCambio";
+import Link from "next/link";
+import { sitioConCatalogo } from "@/lib/catalogo/sitio";
 import s from "../portal.module.css";
 
 export const metadata = { title: "Mi portal" };
@@ -24,7 +26,9 @@ export default async function Portal() {
   }
   // Solo la parte "de cliente": nada interno de venta llega al render.
   const p = vistaPortal(fila);
-  const sitio = sitioDelCliente(await repo.listarSitios(), sesion.prospectoId);
+  const sitios = await repo.listarSitios();
+  const sitio = sitioDelCliente(sitios, sesion.prospectoId);
+  const conCatalogo = sitioConCatalogo(sitios, sesion.prospectoId);
   let solicitudes: ReturnType<typeof solicitudesPortal> | null = null;
   try {
     solicitudes = solicitudesPortal(await repo.listarSolicitudes(sesion.prospectoId), sesion.prospectoId);
@@ -52,6 +56,20 @@ export default async function Portal() {
           <p className={s.muted}>Tu página está en preparación. Te avisamos en cuanto esté publicada.</p>
         )}
       </section>
+
+      {conCatalogo && (
+        <section className={s.card} aria-labelledby="catalogo">
+          <h2 id="catalogo" className={s.etiqueta}>
+            Tu catálogo
+          </h2>
+          <p className={s.muted}>Agrega, edita u oculta productos de tu página: fotos, precios y tallas.</p>
+          <div>
+            <Link className={s.btn} href="/portal/catalogo">
+              Administrar catálogo
+            </Link>
+          </div>
+        </section>
+      )}
 
       <section className={s.card} aria-labelledby="plan">
         <h2 id="plan" className={s.etiqueta}>
