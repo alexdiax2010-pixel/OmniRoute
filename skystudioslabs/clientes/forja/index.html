@@ -130,28 +130,28 @@
             <img src="./img/playera.webp" width="900" height="900" alt="Playera negra de compresión" loading="lazy">
             <span class="etiqueta">Sport</span>
           </a>
-          <div class="producto-info"><h3>Playera de compresión</h3><p class="precio pendiente">Precio por confirmar</p></div>
+          <div class="producto-info"><h3>Playera de compresión</h3><p class="precio pendiente">Precio por confirmar</p><button type="button" class="producto-talla" data-abrir-talla>¿Qué talla soy?</button></div>
         </li>
         <li class="producto revelar" data-tipo="sport">
           <a href="#comprar" class="producto-foto" data-cursor="Pedir">
             <img src="./img/short.webp" width="900" height="900" alt="Short gris oxford de entrenamiento" loading="lazy">
             <span class="etiqueta">Sport</span>
           </a>
-          <div class="producto-info"><h3>Short de entrenamiento 7”</h3><p class="precio pendiente">Precio por confirmar</p></div>
+          <div class="producto-info"><h3>Short de entrenamiento 7”</h3><p class="precio pendiente">Precio por confirmar</p><button type="button" class="producto-talla" data-abrir-talla>¿Qué talla soy?</button></div>
         </li>
         <li class="producto revelar" data-tipo="lifestyle">
           <a href="#comprar" class="producto-foto" data-cursor="Pedir">
             <img src="./img/hoodie.webp" width="900" height="900" alt="Hoodie gris oversize" loading="lazy">
             <span class="etiqueta">Lifestyle</span>
           </a>
-          <div class="producto-info"><h3>Hoodie oversize</h3><p class="precio pendiente">Precio por confirmar</p></div>
+          <div class="producto-info"><h3>Hoodie oversize</h3><p class="precio pendiente">Precio por confirmar</p><button type="button" class="producto-talla" data-abrir-talla>¿Qué talla soy?</button></div>
         </li>
         <li class="producto revelar" data-tipo="lifestyle sport">
           <a href="#comprar" class="producto-foto" data-cursor="Pedir">
             <img src="./img/jogger.webp" width="900" height="900" alt="Jogger negro de corte tapered" loading="lazy">
             <span class="etiqueta">Sport · Lifestyle</span>
           </a>
-          <div class="producto-info"><h3>Jogger tapered</h3><p class="precio pendiente">Precio por confirmar</p></div>
+          <div class="producto-info"><h3>Jogger tapered</h3><p class="precio pendiente">Precio por confirmar</p><button type="button" class="producto-talla" data-abrir-talla>¿Qué talla soy?</button></div>
         </li>
       </ul>
       <p class="nota revelar" data-nota-catalogo>Fotos de muestra sin marca. El catálogo de Nike, On, Maja y Gymshark, con fotos y precios, se carga con el inventario real de la tienda.</p>
@@ -201,47 +201,6 @@
           <div class="fit-barra"><b style="--w:92%"></b></div>
         </li>
       </ol>
-      <div class="calc revelar" id="tu-talla" aria-labelledby="calc-titulo">
-        <div class="calc-form">
-          <h3 id="calc-titulo" class="calc-titulo">¿Qué talla soy?</h3>
-          <p class="calc-sub">Mueve tu estatura y tu peso, elige cómo te gusta que te quede y te decimos tu talla.</p>
-          <label class="calc-campo">
-            <span>Estatura <output id="calc-est-v" for="calc-est">175 cm</output></span>
-            <input type="range" id="calc-est" min="150" max="205" step="1" value="175">
-          </label>
-          <label class="calc-campo">
-            <span>Peso <output id="calc-peso-v" for="calc-peso">75 kg</output></span>
-            <input type="range" id="calc-peso" min="45" max="140" step="1" value="75">
-          </label>
-          <fieldset class="calc-fit">
-            <legend>¿Cómo te gusta que te quede?</legend>
-            <div class="calc-opciones">
-              <label><input type="radio" name="calc-fit" value="ajustado"><span>Ajustado</span></label>
-              <label><input type="radio" name="calc-fit" value="regular" checked><span>Regular</span></label>
-              <label><input type="radio" name="calc-fit" value="oversize"><span>Oversize</span></label>
-            </div>
-          </fieldset>
-        </div>
-        <div class="calc-res">
-          <p class="calc-etq">Tu talla sugerida</p>
-          <p class="calc-talla" id="calc-talla" aria-live="polite">M</p>
-          <p class="calc-expl" id="calc-expl">Talla M en corte regular.</p>
-          <table class="calc-tabla">
-            <caption class="sr">Guía de tallas por estatura y peso</caption>
-            <thead><tr><th scope="col">Talla</th><th scope="col">Estatura (cm)</th><th scope="col">Peso (kg)</th></tr></thead>
-            <tbody>
-              <tr data-talla="XS"><th scope="row">XS</th><td>Hasta 163</td><td>Hasta 57</td></tr>
-              <tr data-talla="S"><th scope="row">S</th><td>164 – 171</td><td>58 – 66</td></tr>
-              <tr data-talla="M"><th scope="row">M</th><td>172 – 178</td><td>67 – 76</td></tr>
-              <tr data-talla="L"><th scope="row">L</th><td>179 – 184</td><td>77 – 87</td></tr>
-              <tr data-talla="XL"><th scope="row">XL</th><td>185 – 190</td><td>88 – 99</td></tr>
-              <tr data-talla="XXL"><th scope="row">XXL</th><td>191 o más</td><td>100 o más</td></tr>
-            </tbody>
-          </table>
-          <a class="btn btn-volt iman" href="#comprar" id="calc-cta">Confirmar mi talla por WhatsApp</a>
-        </div>
-      </div>
-      <p class="nota revelar">Guía orientativa para playeras, hoodies, shorts y joggers. Cada marca talla distinto (Nike, On, Maja y Gymshark no miden igual): antes de pedir, te confirmamos la talla exacta del modelo que elijas.</p>
     </div>
   </section>
 
@@ -282,6 +241,56 @@
     <a class="btn btn-volt iman revelar" href="#coleccion">Ver la colección</a>
   </section>
 </main>
+
+  <!-- ============ CALCULADORA DE TALLA (se abre desde cada producto) ============ -->
+  <dialog class="talla-dialogo" id="tu-talla" aria-labelledby="calc-titulo">
+    <button type="button" class="talla-cerrar" data-cerrar-talla aria-label="Cerrar">&times;</button>
+      <div class="calc">
+        <div class="calc-form">
+          <h2 id="calc-titulo" class="calc-titulo">¿Qué talla soy?</h2>
+          <p class="calc-prod" id="calc-prod" hidden></p>
+          <p class="calc-sub">Mueve tu estatura y tu peso, elige cómo te gusta que te quede y te decimos tu talla.</p>
+          <label class="calc-campo">
+            <span>Estatura <output id="calc-est-v" for="calc-est">175 cm</output></span>
+            <input type="range" id="calc-est" min="150" max="205" step="1" value="175">
+          </label>
+          <label class="calc-campo">
+            <span>Peso <output id="calc-peso-v" for="calc-peso">75 kg</output></span>
+            <input type="range" id="calc-peso" min="45" max="140" step="1" value="75">
+          </label>
+          <fieldset class="calc-fit">
+            <legend>¿Cómo te gusta que te quede?</legend>
+            <div class="calc-opciones">
+              <label><input type="radio" name="calc-fit" value="ajustado"><span>Ajustado</span></label>
+              <label><input type="radio" name="calc-fit" value="regular" checked><span>Regular</span></label>
+              <label><input type="radio" name="calc-fit" value="oversize"><span>Oversize</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="calc-res">
+          <p class="calc-etq">Tu talla sugerida</p>
+          <p class="calc-talla" id="calc-talla" aria-live="polite">M</p>
+          <p class="calc-expl" id="calc-expl">Talla M en corte regular.</p>
+          <p class="calc-disp" id="calc-disp" hidden></p>
+          <table class="calc-tabla">
+            <caption class="sr">Guía de tallas por estatura y peso</caption>
+            <thead><tr><th scope="col">Talla</th><th scope="col">Estatura (cm)</th><th scope="col">Peso (kg)</th></tr></thead>
+            <tbody>
+              <tr data-talla="XS"><th scope="row">XS</th><td>Hasta 163</td><td>Hasta 57</td></tr>
+              <tr data-talla="S"><th scope="row">S</th><td>164 – 171</td><td>58 – 66</td></tr>
+              <tr data-talla="M"><th scope="row">M</th><td>172 – 178</td><td>67 – 76</td></tr>
+              <tr data-talla="L"><th scope="row">L</th><td>179 – 184</td><td>77 – 87</td></tr>
+              <tr data-talla="XL"><th scope="row">XL</th><td>185 – 190</td><td>88 – 99</td></tr>
+              <tr data-talla="XXL"><th scope="row">XXL</th><td>191 o más</td><td>100 o más</td></tr>
+            </tbody>
+          </table>
+          <a class="btn btn-volt iman" href="#comprar" id="calc-cta">Confirmar mi talla por WhatsApp</a>
+        </div>
+      </div>
+      <p class="nota calc-nota">Guía orientativa. Cada marca talla distinto (Nike, On, Maja y Gymshark no miden igual): antes de pedir, te confirmamos la talla exacta del modelo.</p>
+  </dialog>
+
+
 
 <footer class="pie">
   <span class="logo">PUNTO<span>&nbsp;CLUB</span></span>

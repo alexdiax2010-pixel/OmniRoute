@@ -66,7 +66,13 @@
       } else {
         info.appendChild(el('p', 'precio pendiente', 'Precio por confirmar'));
       }
-      if (Array.isArray(p.tallas) && p.tallas.length) info.appendChild(el('p', 'producto-tallas', 'Tallas: ' + p.tallas.join(' · ')));
+      var tallas = Array.isArray(p.tallas) ? p.tallas.filter(function (t) { return typeof t === 'string'; }) : [];
+      if (tallas.length) info.appendChild(el('p', 'producto-tallas', 'Tallas: ' + tallas.join(' · ')));
+      var bt = el('button', 'producto-talla', '¿Qué talla soy?');
+      bt.type = 'button';
+      bt.setAttribute('data-abrir-talla', '');
+      if (tallas.length) bt.setAttribute('data-tallas', tallas.join(','));
+      info.appendChild(bt);
       li.appendChild(info);
       frag.appendChild(li);
     });
@@ -201,7 +207,7 @@
       return limites.length;
     }
     function relleno(r) { r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); }
-    function calcular() {
+    var calcular = function () {
       var cm = +est.value, kg = +peso.value;
       var fitEl = document.querySelector('input[name="calc-fit"]:checked');
       var fit = fitEl ? fitEl.value : 'regular';
@@ -225,10 +231,53 @@
       expl.textContent = nota;
       Array.prototype.forEach.call(filas, function (f) { f.classList.toggle('activa', f.getAttribute('data-talla') === t); });
     }
+    // Tallas en que viene el producto abierto (del catálogo real); vacío = no sabemos.
+    var disp = document.getElementById('calc-disp');
+    var prod = document.getElementById('calc-prod');
+    var tallasModelo = [];
+    function disponibilidad(t) {
+      if (!disp) return;
+      if (!tallasModelo.length) { disp.hidden = true; return; }
+      disp.hidden = false;
+      var hay = tallasModelo.indexOf(t) >= 0;
+      disp.classList.toggle('falta', !hay);
+      disp.textContent = (hay ? 'Este modelo sí viene en ' + t + '.' : 'Este modelo no se maneja en ' + t + '. Pregúntanos por una alternativa.') +
+        ' Tallas del modelo: ' + tallasModelo.join(' · ') + '.';
+    }
+    var calcularBase = calcular;
+    calcular = function () { calcularBase(); disponibilidad(salida.textContent); };
     est.addEventListener('input', calcular);
     peso.addEventListener('input', calcular);
     document.querySelectorAll('input[name="calc-fit"]').forEach(function (r) { r.addEventListener('change', calcular); });
     calcular();
+
+    /* Ventana: se abre desde el botón de cada producto */
+    var dlg = document.getElementById('tu-talla');
+    if (!dlg) return;
+    var origen = null;
+    function cerrar() { if (dlg.open) dlg.close(); }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-abrir-talla]');
+      if (!b) return;
+      e.preventDefault();
+      origen = b;
+      var card = b.closest('.producto');
+      var h = card && card.querySelector('h3');
+      if (prod) { prod.hidden = !h; prod.textContent = h ? 'Para: ' + h.textContent : ''; }
+      tallasModelo = (b.getAttribute('data-tallas') || '').split(',').filter(Boolean).map(function (t) { return t.trim().toUpperCase(); });
+      calcular();
+      if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+      document.documentElement.classList.add('sin-scroll');
+    });
+    dlg.addEventListener('close', function () {
+      document.documentElement.classList.remove('sin-scroll');
+      if (origen && origen.focus) origen.focus();
+    });
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg || (e.target.closest && e.target.closest('[data-cerrar-talla]'))) cerrar();
+    });
+    var cta = document.getElementById('calc-cta');
+    if (cta) cta.addEventListener('click', function () { origen = null; cerrar(); });
   })();
 
   /* ---------- Magnéticos ---------- */
