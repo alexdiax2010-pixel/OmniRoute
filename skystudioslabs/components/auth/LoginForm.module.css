@@ -23,7 +23,7 @@
 }
 .btn:disabled { opacity: 0.6; }
 .msg { font-size: var(--fs-body); }
-.error { color: var(--c-ember); }
+.error { color: var(--c-error, var(--c-ember)); }
 .local {
   border: 2px dashed var(--c-electric);
   border-radius: 12px;

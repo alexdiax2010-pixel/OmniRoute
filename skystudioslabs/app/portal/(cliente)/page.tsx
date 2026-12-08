@@ -7,6 +7,7 @@ import { sitioDelCliente, solicitudesPortal, tienePlan, vistaPortal } from "@/li
 import { urlCliente } from "@/lib/crm/enlaces";
 import { PedirCambio } from "./_componentes/PedirCambio";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { sitioConCatalogo } from "@/lib/catalogo/sitio";
 import s from "../portal.module.css";
 
@@ -29,6 +30,8 @@ export default async function Portal() {
   const sitios = await repo.listarSitios();
   const sitio = sitioDelCliente(sitios, sesion.prospectoId);
   const conCatalogo = sitioConCatalogo(sitios, sesion.prospectoId);
+  // Las tiendas con catálogo tienen su propio panel con su marca.
+  if (conCatalogo) redirect("/panel");
   let solicitudes: ReturnType<typeof solicitudesPortal> | null = null;
   try {
     solicitudes = solicitudesPortal(await repo.listarSolicitudes(sesion.prospectoId), sesion.prospectoId);
@@ -57,19 +60,6 @@ export default async function Portal() {
         )}
       </section>
 
-      {conCatalogo && (
-        <section className={s.card} aria-labelledby="catalogo">
-          <h2 id="catalogo" className={s.etiqueta}>
-            Tu catálogo
-          </h2>
-          <p className={s.muted}>Agrega, edita u oculta productos de tu página: fotos, precios y tallas.</p>
-          <div>
-            <Link className={s.btn} href="/portal/catalogo">
-              Administrar catálogo
-            </Link>
-          </div>
-        </section>
-      )}
 
       <section className={s.card} aria-labelledby="plan">
         <h2 id="plan" className={s.etiqueta}>

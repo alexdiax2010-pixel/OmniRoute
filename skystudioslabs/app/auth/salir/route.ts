@@ -6,6 +6,7 @@ import { redireccionRelativa } from "@/lib/redireccion";
 export async function POST(request: NextRequest) {
   await cerrarSesion();
   const form = await request.formData().catch(() => null);
-  const portal = form?.get("a") === "portal";
-  return redireccionRelativa(portal ? "/portal/login" : "/admin/login", 303);
+  const a = form?.get("a");
+  const destino = a === "panel" ? "/panel/login" : a === "portal" ? "/portal/login" : "/admin/login";
+  return redireccionRelativa(destino, 303);
 }

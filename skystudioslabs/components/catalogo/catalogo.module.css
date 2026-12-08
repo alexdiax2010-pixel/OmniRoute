@@ -5,7 +5,7 @@
 .etiqueta { color: var(--c-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; margin: 0; }
 .muted { color: var(--c-muted); margin: 0; }
 .ok { color: var(--c-ok); margin: 0; }
-.error { color: var(--c-ember); margin: 0; }
+.error { color: var(--c-error, var(--c-ember)); margin: 0; }
 
 .form { display: grid; gap: 14px; }
 .fila2 { display: grid; gap: 14px; grid-template-columns: 1fr; }

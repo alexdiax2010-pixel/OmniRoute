@@ -53,6 +53,10 @@ describe("rutaReescrita", () => {
     expect(rutaReescrita({ tipo: "admin" }, "/")).toBe("/admin");
     expect(rutaReescrita({ tipo: "admin" }, "/admin/x")).toBeNull();
     expect(rutaReescrita({ tipo: "portal" }, "/")).toBe("/portal");
+    // El panel de la tienda vive en la raíz (/panel) y no se reescribe en portal.*
+    expect(rutaReescrita({ tipo: "portal" }, "/panel")).toBeNull();
+    expect(rutaReescrita({ tipo: "portal" }, "/panel/ventas")).toBeNull();
+    expect(rutaReescrita({ tipo: "portal" }, "/panelito")).toBe("/portal/panelito");
   });
   it("dominio propio → /sitios/_d/<host>", () => {
     expect(rutaReescrita({ tipo: "dominio-propio", host: "x.mx" }, "/")).toBe("/sitios/_d/x.mx");

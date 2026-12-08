@@ -57,7 +57,7 @@ export async function proxy(request: NextRequest) {
   const necesitaSesion =
     destino.tipo === "admin" ||
     destino.tipo === "portal" ||
-    /^\/(admin|portal|auth)(\/|$)/.test(url.pathname);
+    /^\/(admin|portal|panel|auth)(\/|$)/.test(url.pathname);
   const sesion = necesitaSesion ? await refrescarSesion(request) : null;
 
   const destinoRuta = rutaReescrita(destino, url.pathname);

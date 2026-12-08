@@ -4,7 +4,8 @@
  *   2. npm run sembrar:demo
  *   3. npm run crm:importar -- data/crm-prospectos.ejemplo.json
  *   4. liga el prospecto Ganado (cliente@sky.test) al sitio taller-demo (prospecto_id), para el portal
- *   5. le crea la propuesta "forja" (página con catálogo) y vacía el catálogo local (SKY_CATALOGO_FILE)
+ *   5. crea la tienda de prueba (tienda@sky.test) con la propuesta "forja" (página con catálogo, panel
+ *      /panel) y vacía el catálogo y las ventas locales (SKY_CATALOGO_FILE, SKY_VENTAS_FILE)
  * Después, el script de package.json corre `next build`.
  * Sólo toca el almacén local; nunca corre con Supabase configurado.
  */
@@ -24,6 +25,8 @@ if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANO
 rmSync(archivo, { force: true });
 process.env.SKY_CATALOGO_FILE ??= ".data/e2e-catalogo.json";
 rmSync(path.resolve(raiz, process.env.SKY_CATALOGO_FILE), { force: true });
+process.env.SKY_VENTAS_FILE ??= ".data/e2e-ventas.json";
+rmSync(path.resolve(raiz, process.env.SKY_VENTAS_FILE), { force: true });
 console.log(`• Borrado ${path.relative(raiz, archivo)}`);
 
 function npm(...args: string[]) {
@@ -53,5 +56,7 @@ await repo.guardarSitio({ ...sitio, prospecto_id: idCliente });
 console.log(`✓ taller-demo ligado al prospecto ${idCliente} (cliente@sky.test)`);
 
 const expira = new Date(Date.now() + 30 * 86400_000).toISOString().slice(0, 10);
-await repo.guardarSitio({ slug: "forja", tipo: "propuesta", prospecto_id: idCliente, carpeta: "forja", dominio_propio: null, activo: true, expira });
-console.log("✓ propuesta forja (con catálogo) ligada al mismo prospecto");
+// Tienda aparte: un cliente con catálogo entra a /panel en lugar del portal normal.
+const tienda = await repo.crearProspecto({ nombre: "PUNTO CLUB", giro: "Tienda de ropa deportiva", whatsapp: "", email: "tienda@sky.test", fechaGanado: "2026-11-20" });
+await repo.guardarSitio({ slug: "forja", tipo: "propuesta", prospecto_id: tienda.id, carpeta: "forja", dominio_propio: null, activo: true, expira });
+console.log(`✓ tienda ${tienda.id} (tienda@sky.test) con la propuesta forja (catálogo y panel)`);

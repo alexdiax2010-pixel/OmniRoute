@@ -7,7 +7,7 @@ import { redireccionRelativa } from "@/lib/redireccion";
 export async function GET(request: NextRequest) {
   const url = request.nextUrl;
   const next = siguienteSeguro(url.searchParams.get("next"), "/admin");
-  const login = next.startsWith("/portal") ? "/portal/login" : "/admin/login";
+  const login = next.startsWith("/panel") ? "/panel/login" : next.startsWith("/portal") ? "/portal/login" : "/admin/login";
   if (!supabaseConfigurado()) return redireccionRelativa(login, 307);
 
   const code = url.searchParams.get("code");

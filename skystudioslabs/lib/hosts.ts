@@ -67,7 +67,7 @@ export function rutaReescrita(destino: Destino, pathname: string): string | null
     case "admin":
       return pathname.startsWith("/admin") || pathname.startsWith("/api/") || pathname.startsWith("/auth/") ? null : `/admin${p}`;
     case "portal":
-      return pathname.startsWith("/portal") || pathname.startsWith("/api/") || pathname.startsWith("/auth/") ? null : `/portal${p}`;
+      return pathname.startsWith("/portal") || pathname === "/panel" || pathname.startsWith("/panel/") || pathname.startsWith("/api/") || pathname.startsWith("/auth/") ? null : `/portal${p}`;
     case "dominio-propio":
       return `/sitios/_d/${destino.host}${p}`;
     case "publico": {

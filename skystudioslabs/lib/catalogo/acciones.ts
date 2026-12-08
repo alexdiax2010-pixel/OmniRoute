@@ -2,11 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { obtenerSesion, secreto } from "@/lib/auth";
+import { secreto } from "@/lib/auth";
 import { getRepo } from "@/lib/data";
 import { hashIp } from "@/lib/lead";
 import { validarFoto, type TipoFoto } from "@/lib/portal/imagen";
-import { carpetaConCatalogo, leerFormularioProducto } from "./tipos";
+import { leerFormularioProducto } from "./tipos";
+import { quienTienda } from "./quien";
 import {
   actualizarProducto,
   borrarFotoCatalogo,
@@ -28,25 +29,14 @@ import {
 export type EstadoCatalogo = { ok: boolean; mensaje: string } | null;
 
 const idProducto = z.string().uuid();
-const idProspecto = z.string().trim().min(1).max(120);
 const LIMITE_HORA = 120;
 
-async function quien(f: FormData): Promise<{ prospectoId: string; rol: "admin" | "cliente" } | null> {
-  const sesion = await obtenerSesion();
-  if (!sesion) return null;
-  const repo = await getRepo();
-  if (sesion.rol === "cliente") {
-    const sitios = (await repo.listarSitios()).filter((x) => x.prospecto_id === sesion.prospectoId);
-    if (!sitios.some((x) => carpetaConCatalogo(x.carpeta))) return null;
-    return { prospectoId: sesion.prospectoId, rol: "cliente" };
-  }
-  const r = idProspecto.safeParse(f.get("prospecto"));
-  if (!r.success) return null;
-  return (await repo.obtenerProspecto(r.data)) ? { prospectoId: r.data, rol: "admin" } : null;
-}
+const quien = quienTienda;
 
 function refrescar(prospectoId: string) {
   revalidatePath("/portal/catalogo");
+  revalidatePath("/panel/catalogo");
+  revalidatePath("/panel");
   revalidatePath(`/admin/catalogo/${prospectoId}`);
 }
 
