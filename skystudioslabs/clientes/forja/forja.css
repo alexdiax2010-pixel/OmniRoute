@@ -168,11 +168,18 @@ figure { margin: 0; }
 .mm-caja { text-align: center; display: grid; justify-items: center; }
 .mm-caja .lead { margin-inline: auto; }
 .marcas { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; width: min(760px, 100%); margin-top: 52px; background: var(--linea); border: 1px solid var(--linea); }
-.marcas li { position: relative; display: grid; place-items: center; gap: 6px; padding: clamp(36px, 5vw, 60px) 20px; background: var(--carbon); font-family: var(--f-titulo); font-stretch: 125%; font-weight: 900; font-size: clamp(30px, 4.4vw, 60px); line-height: 1; text-transform: uppercase; color: var(--blanco); overflow: hidden; transition: color 0.4s; isolation: isolate; }
+.marcas li { position: relative; display: grid; place-items: center; align-content: center; gap: 14px; min-height: clamp(170px, 18vw, 230px); padding: 28px 20px; background: var(--carbon); color: var(--blanco); overflow: hidden; transition: color 0.4s; isolation: isolate; }
+.marcas .logo { height: clamp(40px, 4.6vw, 60px); width: auto; display: grid; place-items: center; }
+.marcas svg.logo { height: clamp(30px, 3.4vw, 44px); margin-block: clamp(5px, 0.6vw, 8px); }
+.marcas .logo-texto { height: clamp(40px, 4.6vw, 60px); font-family: var(--f-titulo); font-weight: 900; line-height: 1; text-transform: none; }
+.marcas .logo-on { font-size: clamp(48px, 5.6vw, 76px); font-stretch: 100%; letter-spacing: -0.06em; }
+.marcas .logo-maja { font-size: clamp(26px, 3.6vw, 50px); font-stretch: 112%; letter-spacing: 0.22em; padding-left: 0.22em; }
+.marcas .logo-gs { font-size: clamp(17px, 2.6vw, 34px); font-stretch: 125%; letter-spacing: 0.04em; font-style: italic; }
+.marcas li b { font-family: var(--f-texto); font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 .marcas li::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--blanco); transform: scaleY(0); transform-origin: bottom; transition: transform 0.5s var(--curva); }
 .marcas li:hover { color: var(--negro); }
 .marcas li:hover::before { transform: none; }
-.marcas li span { font-family: var(--f-texto); font-stretch: 100%; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; color: var(--ceniza); }
+.marcas li span { margin-top: -6px; font-family: var(--f-texto); font-stretch: 100%; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; color: var(--ceniza); }
 .marcas li:hover span { color: var(--gris-osc); }
 
 /* ---------- Fit ---------- */
