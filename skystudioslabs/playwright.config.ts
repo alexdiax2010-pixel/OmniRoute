@@ -33,6 +33,7 @@ export default defineConfig({
       SKY_DATA_FILE: ".data/e2e.json",
       SKY_CATALOGO_FILE: ".data/e2e-catalogo.json",
       SKY_VENTAS_FILE: ".data/e2e-ventas.json",
+      SKY_ACCESOS_FILE: ".data/e2e-accesos.json",
       ADMIN_EMAILS: "admin@sky.test",
       SKY_SECRET: "e2e-secret-no-usar-en-produccion",
       ADMIN_CODIGO: "Codigo-E2E-2026",

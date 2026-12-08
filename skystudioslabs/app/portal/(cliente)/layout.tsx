@@ -1,8 +1,11 @@
+import { redirect } from "next/navigation";
 import { requerirCliente } from "@/lib/auth";
 import s from "../portal.module.css";
 
 export default async function ClienteLayout({ children }: { children: React.ReactNode }) {
-  await requerirCliente();
+  const sesion = await requerirCliente();
+  // Quien entró con la contraseña de la tienda solo usa su panel.
+  if (sesion.via === "clave") redirect("/panel");
   return (
     <>
       <header className={s.top}>

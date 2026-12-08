@@ -2,6 +2,7 @@ import "server-only";
 import { z } from "zod";
 import { obtenerSesion } from "@/lib/auth";
 import { getRepo } from "@/lib/data";
+import { sitiosDeTienda } from "@/lib/panel/datos";
 import { carpetaConCatalogo } from "./tipos";
 
 const idProspecto = z.string().trim().min(1).max(120);
@@ -15,13 +16,13 @@ const idProspecto = z.string().trim().min(1).max(120);
 export async function quienTienda(f: FormData): Promise<{ prospectoId: string; rol: "admin" | "cliente" } | null> {
   const sesion = await obtenerSesion();
   if (!sesion) return null;
-  const repo = await getRepo();
   if (sesion.rol === "cliente") {
-    const sitios = (await repo.listarSitios()).filter((x) => x.prospecto_id === sesion.prospectoId);
+    const sitios = await sitiosDeTienda(sesion.prospectoId);
     if (!sitios.some((x) => carpetaConCatalogo(x.carpeta))) return null;
     return { prospectoId: sesion.prospectoId, rol: "cliente" };
   }
   const r = idProspecto.safeParse(f.get("prospecto"));
   if (!r.success) return null;
+  const repo = await getRepo();
   return (await repo.obtenerProspecto(r.data)) ? { prospectoId: r.data, rol: "admin" } : null;
 }

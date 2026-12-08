@@ -20,6 +20,10 @@ export type PayloadToken = {
   x: number;
   /** nonce (un solo uso para enlaces) */
   n: string;
+  /** marca de sesión de tienda con usuario y contraseña */
+  m?: "tienda";
+  /** versión del acceso (cambiar la contraseña invalida las sesiones anteriores) */
+  v?: number;
 };
 
 export const DURACION_ENLACE_MS = 15 * 60 * 1000;
@@ -32,7 +36,7 @@ function firma(datos: string, secreto: string): Buffer {
 }
 
 export function firmarToken(
-  datos: { k: Proposito; e: string; r: RolToken; p?: string },
+  datos: { k: Proposito; e: string; r: RolToken; p?: string; m?: "tienda"; v?: number },
   secreto: string,
   duracionMs: number,
   ahora: number = Date.now(),

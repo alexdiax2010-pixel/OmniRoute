@@ -88,4 +88,5 @@ export type SuscripcionPush = { endpoint: string; p256dh: string; auth: string; 
 
 export type Sesion =
   | { rol: "admin"; email: string }
-  | { rol: "cliente"; email: string; prospectoId: string };
+  /** via "clave": tienda que entró al panel con usuario y contraseña (sin sesión de Supabase). */
+  | { rol: "cliente"; email: string; prospectoId: string; via?: "clave" };

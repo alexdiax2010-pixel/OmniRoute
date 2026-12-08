@@ -94,7 +94,7 @@ export function aFila(p: Partial<Prospecto>): Fila {
   return f;
 }
 
-function deSitio(r: Fila): Sitio {
+export function deSitio(r: Fila): Sitio {
   return {
     slug: String(r.slug),
     tipo: r.tipo as Sitio["tipo"],

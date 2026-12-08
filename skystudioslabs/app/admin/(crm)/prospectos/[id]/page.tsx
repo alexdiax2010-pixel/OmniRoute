@@ -13,6 +13,8 @@ import { leerNotaPortal } from "@/lib/crm/notas";
 import { urlCliente, urlPropuesta } from "@/lib/crm/enlaces";
 import { carpetaExiste } from "@/lib/crm/carpetas";
 import { sitioConCatalogo } from "@/lib/catalogo/sitio";
+import { accesoDeProspecto } from "@/lib/panel/accesos";
+import { guardarAccesoTienda, quitarAccesoTienda } from "@/lib/panel/acciones";
 import { agregarNotaAccion, crearPropuesta, guardarDatos, guardarVenta, invitarPortal, moverEtapa, publicarSitio } from "../../acciones";
 import { Copiar } from "../../_componentes/Copiar";
 import { Redactor } from "../../_componentes/Redactor";
@@ -29,6 +31,8 @@ export default async function Detalle({ params }: { params: Promise<{ id: string
   const p = await repo.obtenerProspecto(decodeURIComponent(id));
   if (!p) notFound();
   const sitios = (await repo.listarSitios()).filter((x) => x.prospecto_id === p.id);
+  const tienda = sitioConCatalogo(sitios, p.id);
+  const acceso = tienda ? await accesoDeProspecto(p.id).catch(() => null) : null;
   const hoy = hoyMX();
   const wa = linkWa(p.whatsapp || p.telefono, p.mensaje);
   const seg = estadoSeguimiento(p.seguimiento, hoy);
@@ -337,6 +341,41 @@ export default async function Detalle({ params }: { params: Promise<{ id: string
               Administrar catálogo de productos
             </Link>
           </p>
+        )}
+        {tienda && (
+          <div className={s.aviso} style={{ marginBottom: 16 }}>
+            <h3 className={s.sub} style={{ marginTop: 0 }}>
+              Acceso al panel de la tienda
+            </h3>
+            <p className={s.muted}>
+              La tienda entra en <code>skystudioslabs.com/panel</code> con usuario y contraseña, sin correo.{" "}
+              {acceso ? (
+                <>
+                  Usuario actual: <strong>{acceso.usuario}</strong>. Si cambias la contraseña, se cierran sus sesiones abiertas.
+                </>
+              ) : (
+                "Todavía no tiene acceso."
+              )}
+            </p>
+            <FormResultado accion={guardarAccesoTienda} boton={acceso ? "Cambiar contraseña" : "Crear acceso"} primario>
+              <input type="hidden" name="prospecto" value={p.id} />
+              <label className={s.campo}>
+                <span>Usuario</span>
+                <input name="usuario" required defaultValue={acceso?.usuario ?? p.id} className={s.input} autoComplete="off" autoCapitalize="none" spellCheck={false} maxLength={40} />
+              </label>
+              <label className={s.campo}>
+                <span>Contraseña nueva (mínimo 10 caracteres)</span>
+                <input name="clave" type="password" required minLength={10} maxLength={128} className={s.input} autoComplete="new-password" />
+              </label>
+            </FormResultado>
+            {acceso && (
+              <div style={{ marginTop: 8 }}>
+                <FormResultado accion={quitarAccesoTienda} boton="Quitar acceso">
+                  <input type="hidden" name="prospecto" value={p.id} />
+                </FormResultado>
+              </div>
+            )}
+          </div>
         )}
         <div className={s.grid2}>
           <FormResultado accion={crearPropuesta} boton="Crear propuesta" primario>

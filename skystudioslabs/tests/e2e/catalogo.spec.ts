@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { test, expect, type Page } from "@playwright/test";
 import { entrarConEnlaceLocal, soloEscritorio, url } from "./helpers";
 
@@ -54,7 +55,7 @@ test("la tienda entra a su panel con su marca y administra el catálogo", async 
 });
 
 test("la tienda registra una venta y la ve en el resumen", async ({ page }) => {
-  await entrarConEnlaceLocal(page, url(null, "/panel/login"), "tienda@sky.test");
+  await entrarConEnlaceLocal(page, url(null, "/portal/login"), "tienda@sky.test");
   await expect(page).toHaveURL(/\/panel\/?$/);
   await expect(page.getByText("Aún no hay ventas registradas")).toBeVisible();
   const tabs = page.getByRole("navigation", { name: "Secciones del panel" });
@@ -99,4 +100,45 @@ test("un cliente sin tienda no entra al panel", async ({ page }) => {
   await expect(page).toHaveURL(/\/portal\/?$/);
   await page.goto("/panel");
   await expect(page).toHaveURL(/\/portal\/?$/);
+});
+
+test("el admin crea usuario y contraseña y la tienda entra sin correo", async ({ page, browser }) => {
+  await entrarConEnlaceLocal(page, url(null, "/admin/login"), "admin@sky.test");
+  const db = JSON.parse(readFileSync(".data/e2e.json", "utf8")) as { prospectos: { id: string; email?: string }[] };
+  const id = db.prospectos.find((x) => x.email === "tienda@sky.test")!.id;
+  await page.goto(`/admin/prospectos/${id}`);
+  const caja = page.locator("div").filter({ has: page.getByRole("heading", { name: "Acceso al panel de la tienda" }) }).last();
+  await caja.getByLabel("Usuario").fill("puntoclub");
+  await caja.getByLabel(/Contraseña nueva/).fill("Prueba-E2E-2026");
+  await caja.getByRole("button", { name: "Crear acceso" }).click();
+  await expect(caja.getByText(/La tienda entra en \/panel/)).toBeVisible();
+
+  const tienda = await browser.newContext();
+  const t = await tienda.newPage();
+  await t.goto(url(null, "/panel/login"));
+  await expect(t.getByLabel("Correo electrónico")).toHaveCount(0);
+  await t.getByLabel("Usuario").fill("puntoclub");
+  await t.getByLabel("Contraseña").fill("contraseña-mala");
+  await t.getByRole("button", { name: "Entrar" }).click();
+  await expect(t.getByText("Usuario o contraseña incorrectos.")).toBeVisible();
+
+  await t.getByLabel("Contraseña").fill("Prueba-E2E-2026");
+  await t.getByRole("button", { name: "Entrar" }).click();
+  await expect(t).toHaveURL(/\/panel\/?$/);
+  await expect(t.getByText("PUNTO CLUB").first()).toBeVisible();
+  await t.getByRole("navigation", { name: "Secciones del panel" }).getByRole("link", { name: "Catálogo" }).click();
+  await expect(t.getByRole("region", { name: "Agregar producto" })).toBeVisible();
+  // Con la sesión de contraseña el portal normal no se abre: vuelve al panel.
+  await t.goto(url(null, "/portal"));
+  await expect(t).toHaveURL(/\/panel\/?$/);
+
+  // Cambiar la contraseña cierra la sesión abierta.
+  await caja.getByLabel(/Contraseña nueva/).fill("Otra-Clave-2026");
+  await caja.getByRole("button", { name: "Cambiar contraseña" }).click();
+  await expect(caja.getByText(/La tienda entra en \/panel/)).toBeVisible();
+  await expect(async () => {
+    await t.goto(url(null, "/panel"));
+    await expect(t).toHaveURL(/\/panel\/login/, { timeout: 1000 });
+  }).toPass({ timeout: 10_000 });
+  await tienda.close();
 });

@@ -29,8 +29,10 @@ export function rutaFotoValida(ruta: string, prospectoId?: string): boolean {
 
 async function bd(): Promise<SupabaseClient> {
   const { clienteSesion, clienteServicio } = await import("@/lib/supabase/servidor");
-  const { adminPorCodigo } = await import("@/lib/auth-codigo");
-  return (await adminPorCodigo()) ? clienteServicio() : clienteSesion();
+  const { sinSesionSupabase } = await import("@/lib/auth-tienda");
+  // Admin con código o tienda con contraseña: no hay sesión de Supabase → service role
+  // (todas las consultas de este módulo filtran por el prospecto que resolvió el servidor).
+  return (await sinSesionSupabase()) ? clienteServicio() : clienteSesion();
 }
 
 async function bdServicio(): Promise<SupabaseClient> {

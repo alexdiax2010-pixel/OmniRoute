@@ -14,6 +14,7 @@ import {
 } from "@/lib/auth-token";
 import { normalizarHost } from "@/lib/hosts";
 import { adminPorCodigo } from "@/lib/auth-codigo";
+import { tiendaPorClave } from "@/lib/auth-tienda";
 
 /**
  * Autenticación.
@@ -67,7 +68,7 @@ export async function origenConfiable(): Promise<string> {
 async function sesionLocal(): Promise<Sesion | null> {
   const token = (await cookies()).get(COOKIE_SESION)?.value;
   const p = verificarToken(token, secreto(), "sesion");
-  if (!p) return null;
+  if (!p || p.m) return null; // las sesiones de tienda (m="tienda") se validan en auth-tienda
   if (p.r === "admin") return esAdminPermitido(p.e) ? { rol: "admin", email: p.e } : null;
   // Cliente: el correo debe seguir ligado al mismo prospecto.
   const repo = await getRepo();
@@ -98,6 +99,8 @@ export const obtenerSesion = cache(async (): Promise<Sesion | null> => {
   try {
     const porCodigo = await adminPorCodigo();
     if (porCodigo) return { rol: "admin", email: porCodigo };
+    const tienda = await tiendaPorClave();
+    if (tienda) return { rol: "cliente", email: tienda.usuario, prospectoId: tienda.prospectoId, via: "clave" };
     if (supabaseConfigurado()) return await sesionSupabase();
     if (modoLocal()) return await sesionLocal();
     return null;

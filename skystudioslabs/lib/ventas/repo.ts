@@ -15,8 +15,10 @@ import { CANALES, type Canal, type DatosVenta, type Venta } from "./tipos";
 
 async function bd(): Promise<SupabaseClient> {
   const { clienteSesion, clienteServicio } = await import("@/lib/supabase/servidor");
-  const { adminPorCodigo } = await import("@/lib/auth-codigo");
-  return (await adminPorCodigo()) ? clienteServicio() : clienteSesion();
+  const { sinSesionSupabase } = await import("@/lib/auth-tienda");
+  // Admin con código o tienda con contraseña: no hay sesión de Supabase → service role
+  // (todas las consultas de este módulo filtran por el prospecto que resolvió el servidor).
+  return (await sinSesionSupabase()) ? clienteServicio() : clienteSesion();
 }
 
 function deFila(r: Record<string, unknown>): Venta {

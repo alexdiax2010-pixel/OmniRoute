@@ -27,6 +27,8 @@ process.env.SKY_CATALOGO_FILE ??= ".data/e2e-catalogo.json";
 rmSync(path.resolve(raiz, process.env.SKY_CATALOGO_FILE), { force: true });
 process.env.SKY_VENTAS_FILE ??= ".data/e2e-ventas.json";
 rmSync(path.resolve(raiz, process.env.SKY_VENTAS_FILE), { force: true });
+process.env.SKY_ACCESOS_FILE ??= ".data/e2e-accesos.json";
+rmSync(path.resolve(raiz, process.env.SKY_ACCESOS_FILE), { force: true });
 console.log(`• Borrado ${path.relative(raiz, archivo)}`);
 
 function npm(...args: string[]) {
