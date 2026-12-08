@@ -1,0 +1,169 @@
+/* FORJA — movimiento (vanilla, sin dependencias). Mismo lenguaje que skystudioslabs.com:
+   intro, títulos palabra por palabra, revelados, cinta infinita que se arrastra con impulso,
+   parallax, botones magnéticos y cursor con etiqueta. */
+(function () {
+  'use strict';
+  var d = document.documentElement;
+  var reduce = false;
+  try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var punteroFino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* ---------- Intro ---------- */
+  function cerrarIntro() {
+    if (!d.classList.contains('intro-on') || d.classList.contains('intro-sale')) return;
+    d.classList.add('intro-sale');
+    try { sessionStorage.setItem('forja-intro', '1'); } catch (e) {}
+    setTimeout(function () { d.classList.remove('intro-on', 'intro-sale'); }, 720);
+  }
+  if (d.classList.contains('intro-on')) {
+    if (window.__introT) clearTimeout(window.__introT);
+    setTimeout(cerrarIntro, 2200);
+    ['click', 'wheel', 'keydown', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, cerrarIntro, { once: true, passive: true }); });
+  }
+
+  /* ---------- Títulos palabra por palabra ---------- */
+  document.querySelectorAll('[data-palabras]').forEach(function (el) {
+    var i = 0;
+    (function partir(nodo) {
+      Array.prototype.slice.call(nodo.childNodes).forEach(function (h) {
+        if (h.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          h.textContent.split(/(\s+)/).forEach(function (w) {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+            var s = document.createElement('span');
+            s.className = 'palabra';
+            s.style.setProperty('--i', i++);
+            s.appendChild(document.createElement('span')).textContent = w;
+            frag.appendChild(s);
+          });
+          h.parentNode.replaceChild(frag, h);
+        } else if (h.nodeType === 1) partir(h);
+      });
+    })(el);
+  });
+
+  /* ---------- Revelado ---------- */
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 }) : null;
+  document.querySelectorAll('.revelar, [data-palabras]').forEach(function (el) {
+    if (!io) { el.classList.add('visto'); return; }
+    var p = el.parentNode;
+    if (p && (p.classList.contains('productos') || p.classList.contains('fits') || p.classList.contains('pasos') || p.classList.contains('mundos-rejilla'))) {
+      el.style.setProperty('--d', (Array.prototype.indexOf.call(p.children, el) * 110) + 'ms');
+    }
+    io.observe(el);
+  });
+
+  /* ---------- Cinta infinita con arrastre e impulso ---------- */
+  document.querySelectorAll('[data-franja]').forEach(function (zona) {
+    var pista = zona.firstElementChild;
+    if (!pista) return;
+    pista.innerHTML += pista.innerHTML + pista.innerHTML;
+    var sentido = Number(zona.getAttribute('data-sentido')) || 1;
+    var segundos = Number(zona.getAttribute('data-segundos')) || 40;
+    var x = 0, tercio = 0, vel = 0, arr = false, movio = false, x0 = 0, ux = 0, ut = 0, id = null, extra = 0, uy = window.scrollY;
+    function medir() { tercio = pista.scrollWidth / 3; }
+    medir(); window.addEventListener('resize', medir);
+    function envolver() { if (tercio) { while (x <= -tercio) x += tercio; while (x > 0) x -= tercio; } }
+    zona.addEventListener('pointerdown', function (e) { arr = true; movio = false; x0 = ux = e.clientX; ut = performance.now(); vel = 0; id = e.pointerId; });
+    zona.addEventListener('pointermove', function (e) {
+      if (!arr || e.pointerId !== id) return;
+      if (!movio && Math.abs(e.clientX - x0) > 6) { movio = true; try { zona.setPointerCapture(id); } catch (er) {} zona.classList.add('arrastrando'); }
+      if (!movio) return;
+      var t = performance.now(), dx = e.clientX - ux;
+      x += dx; envolver(); vel = dx / Math.max(1, t - ut) * 16; ux = e.clientX; ut = t;
+    });
+    function soltar() { if (!arr) return; arr = false; zona.classList.remove('arrastrando'); vel = Math.max(-90, Math.min(90, vel * 1.8)); }
+    zona.addEventListener('pointerup', soltar);
+    zona.addEventListener('pointercancel', soltar);
+    (function cuadro() {
+      if (!arr) {
+        var y = window.scrollY, dy = y - uy; uy = y;
+        if (!reduce) extra = extra * 0.9 + Math.abs(dy) * 0.1;
+        x -= (tercio / (segundos * 60)) * (reduce ? 0.5 : 1) * sentido + extra * sentido - vel;
+        vel *= 0.95; if (Math.abs(vel) < 0.05) vel = 0;
+        envolver();
+      }
+      pista.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+      requestAnimationFrame(cuadro);
+    })();
+  });
+
+  /* ---------- Parallax ---------- */
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('[data-parallax] img'));
+  if (!reduce && imgs.length) {
+    var pend = 0;
+    var mover = function () {
+      pend = 0;
+      var vh = window.innerHeight;
+      imgs.forEach(function (img) {
+        var r = img.parentNode.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        img.style.transform = 'translate3d(0,' + (window.scrollY * 0.18).toFixed(1) + 'px,0) scale(1.12)';
+      });
+    };
+    window.addEventListener('scroll', function () { if (!pend) pend = requestAnimationFrame(mover); }, { passive: true });
+    mover();
+  }
+
+  /* ---------- Filtros de la colección ---------- */
+  var botones = Array.prototype.slice.call(document.querySelectorAll('[data-filtro]'));
+  var productos = Array.prototype.slice.call(document.querySelectorAll('[data-productos] .producto'));
+  function filtrar(f) {
+    botones.forEach(function (b) { var on = b.getAttribute('data-filtro') === f; b.classList.toggle('activo', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    productos.forEach(function (p) {
+      var tipos = (p.getAttribute('data-tipo') || '').split(' ');
+      var ver = f === 'todo' || tipos.indexOf(f) !== -1;
+      p.classList.toggle('oculto', !ver);
+      if (ver) p.classList.add('visto');
+    });
+  }
+  botones.forEach(function (b) { b.addEventListener('click', function () { filtrar(b.getAttribute('data-filtro')); }); });
+  document.querySelectorAll('[data-filtro-ir]').forEach(function (a) {
+    a.addEventListener('click', function () { filtrar(a.getAttribute('data-filtro-ir')); });
+  });
+
+  /* ---------- Magnéticos ---------- */
+  if (!reduce && punteroFino) {
+    document.querySelectorAll('.iman').forEach(function (b) {
+      b.addEventListener('pointermove', function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px)';
+      });
+      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+    });
+  }
+
+  /* ---------- Cursor con etiqueta ---------- */
+  var cursor = document.querySelector('.cursor');
+  if (cursor && punteroFino) {
+    var etiqueta = cursor.firstElementChild, cx = 0, cy = 0, tx = 0, ty = 0;
+    window.addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; }, { passive: true });
+    (function seguir() {
+      cx += (tx - cx) * (reduce ? 1 : 0.2); cy += (ty - cy) * (reduce ? 1 : 0.2);
+      cursor.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px) translate(-50%,-50%)';
+      requestAnimationFrame(seguir);
+    })();
+    document.querySelectorAll('[data-cursor]').forEach(function (el) {
+      el.addEventListener('pointerenter', function () { etiqueta.textContent = el.getAttribute('data-cursor'); cursor.classList.add('activo'); });
+      el.addEventListener('pointerleave', function () { cursor.classList.remove('activo'); });
+    });
+  }
+
+  /* ---------- Nav: sólida al bajar, se esconde al bajar rápido y vuelve al subir ---------- */
+  var nav = document.querySelector('[data-nav]');
+  if (nav) {
+    var ultimo = window.scrollY;
+    var marcar = function () {
+      var y = window.scrollY;
+      nav.classList.toggle('solida', y > 40);
+      nav.classList.toggle('oculta', y > 400 && y > ultimo + 4);
+      if (y < ultimo - 4) nav.classList.remove('oculta');
+      ultimo = y;
+    };
+    window.addEventListener('scroll', marcar, { passive: true });
+    marcar();
+  }
+})();
