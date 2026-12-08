@@ -181,6 +181,56 @@
     a.addEventListener('click', function () { filtrar(a.getAttribute('data-filtro-ir')); });
   });
 
+  /* ---------- Calculadora de talla (guía orientativa) ---------- */
+  (function () {
+    var est = document.getElementById('calc-est');
+    var peso = document.getElementById('calc-peso');
+    var salida = document.getElementById('calc-talla');
+    if (!est || !peso || !salida) return;
+    var TALLAS = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+    var LIM_EST = [163, 171, 178, 184, 190];   // cm: límite superior de XS..XL
+    var LIM_PESO = [57, 66, 76, 87, 99];       // kg
+    var NOMBRE_FIT = { ajustado: 'corte ajustado', regular: 'corte regular', oversize: 'corte oversize' };
+    var expl = document.getElementById('calc-expl');
+    var vEst = document.getElementById('calc-est-v');
+    var vPeso = document.getElementById('calc-peso-v');
+    var filas = document.querySelectorAll('.calc-tabla tbody tr');
+    var previa = '';
+    function indice(valor, limites) {
+      for (var i = 0; i < limites.length; i++) if (valor <= limites[i]) return i;
+      return limites.length;
+    }
+    function relleno(r) { r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); }
+    function calcular() {
+      var cm = +est.value, kg = +peso.value;
+      var fitEl = document.querySelector('input[name="calc-fit"]:checked');
+      var fit = fitEl ? fitEl.value : 'regular';
+      var iE = indice(cm, LIM_EST), iP = indice(kg, LIM_PESO);
+      // El peso define el ancho (pecho y cintura); la estatura, el largo. Si difieren por 1, gana la mayor.
+      var base = Math.abs(iE - iP) >= 2 ? Math.round((iP * 2 + iE) / 3) : Math.max(iE, iP);
+      var i = Math.min(TALLAS.length - 1, base + (fit === 'oversize' ? 1 : 0));
+      var t = TALLAS[i];
+      vEst.textContent = cm + ' cm';
+      vPeso.textContent = kg + ' kg';
+      relleno(est); relleno(peso);
+      if (t !== previa) {
+        salida.textContent = t;
+        salida.classList.remove('cambia'); void salida.offsetWidth; salida.classList.add('cambia');
+        previa = t;
+      }
+      var nota = 'Talla ' + t + ' en ' + NOMBRE_FIT[fit] + '.';
+      if (fit === 'oversize') nota += ' Subimos una talla para que te quede holgada.';
+      else if (fit === 'ajustado') nota += ' Si te gusta muy pegado o estás entre dos tallas, toma la menor.';
+      else if (Math.abs(iE - iP) >= 1) nota += ' Estás entre dos tallas: si te gusta con más espacio, toma la mayor.';
+      expl.textContent = nota;
+      Array.prototype.forEach.call(filas, function (f) { f.classList.toggle('activa', f.getAttribute('data-talla') === t); });
+    }
+    est.addEventListener('input', calcular);
+    peso.addEventListener('input', calcular);
+    document.querySelectorAll('input[name="calc-fit"]').forEach(function (r) { r.addEventListener('change', calcular); });
+    calcular();
+  })();
+
   /* ---------- Magnéticos ---------- */
   if (!reduce && punteroFino) {
     document.querySelectorAll('.iman').forEach(function (b) {

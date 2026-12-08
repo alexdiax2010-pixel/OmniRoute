@@ -199,6 +199,44 @@ figure { margin: 0; }
 .fit-card.visto .fit-barra b { transform: none; }
 @media (max-width: 820px) { .fits { grid-template-columns: 1fr; } }
 
+/* ---------- Calculadora de talla ---------- */
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.calc { display: grid; grid-template-columns: 1fr 1fr; margin-top: 40px; border: 1px solid var(--linea); }
+.calc-form { padding: clamp(28px, 3.4vw, 52px); display: grid; gap: 26px; align-content: start; border-right: 1px solid var(--linea); }
+.calc-titulo { font-size: clamp(30px, 3.2vw, 46px); font-weight: 900; }
+.calc-sub { color: var(--gris); margin-top: -12px; max-width: 42ch; }
+.calc-campo { display: grid; gap: 14px; }
+.calc-campo > span { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ceniza); }
+.calc-campo output { font-family: var(--f-titulo); font-stretch: 112%; font-size: 22px; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--blanco); }
+.calc-campo input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 0; background: linear-gradient(90deg, var(--blanco) var(--p, 50%), var(--grafito) var(--p, 50%)); outline: none; cursor: pointer; }
+.calc-campo input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--blanco); border: 6px solid var(--negro); box-shadow: 0 0 0 1px var(--blanco); transition: transform 0.2s; }
+.calc-campo input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--blanco); border: 6px solid var(--negro); box-shadow: 0 0 0 1px var(--blanco); }
+.calc-campo input[type=range]:active::-webkit-slider-thumb { transform: scale(1.15); }
+.calc-campo input[type=range]:focus-visible { outline: 2px solid var(--blanco); outline-offset: 8px; }
+.calc-fit { border: 0; padding: 0; margin: 0; min-width: 0; }
+.calc-opciones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--linea); border: 1px solid var(--linea); }
+.calc-fit legend { padding: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ceniza); margin-bottom: 14px; }
+.calc-fit label { position: relative; cursor: pointer; }
+.calc-fit input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.calc-fit span { display: grid; place-items: center; min-height: 52px; background: var(--negro); font-weight: 700; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gris); transition: background 0.3s, color 0.3s; }
+.calc-fit input:checked + span { background: var(--blanco); color: var(--negro); }
+.calc-fit input:focus-visible + span { outline: 2px solid var(--blanco); outline-offset: -4px; }
+.calc-res { padding: clamp(28px, 3.4vw, 52px); display: grid; gap: 14px; align-content: start; background: var(--carbon); }
+.calc-etq { font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ceniza); }
+.calc-talla { font-family: var(--f-titulo); font-stretch: 125%; font-weight: 900; font-size: clamp(96px, 11vw, 160px); line-height: 0.85; color: var(--blanco); }
+.calc-talla.cambia { animation: tallaPop 0.45s var(--curva); }
+@keyframes tallaPop { from { opacity: 0.2; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.calc-expl { color: var(--gris); min-height: 3em; }
+.calc-tabla { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 14px; }
+.calc-tabla th, .calc-tabla td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linea); }
+.calc-tabla thead th { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ceniza); }
+.calc-tabla tbody th { font-family: var(--f-titulo); font-stretch: 112%; font-weight: 800; }
+.calc-tabla tbody tr { color: var(--gris); transition: background 0.3s, color 0.3s; }
+.calc-tabla tbody tr.activa { background: var(--blanco); color: var(--negro); }
+#calc-cta { justify-self: start; }
+@media (max-width: 900px) { .calc { grid-template-columns: 1fr; } .calc-form { border-right: 0; border-bottom: 1px solid var(--linea); } }
+@media (prefers-reduced-motion: reduce) { .calc-talla.cambia { animation: none; } }
+
 /* ---------- Comprar ---------- */
 .comprar { background: var(--ceniza-clara); color: var(--negro); }
 .comprar .ceja { color: rgba(12,12,12,0.6); }
