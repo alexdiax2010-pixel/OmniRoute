@@ -221,32 +221,34 @@
     window.addEventListener('scroll', marcar, { passive: true });
     marcar();
   }
-  // ---------- Video del local: clip corto en bucle; con sonido, el video completo ----------
+  // ---------- Video del local: clip corto en bucle; al tocar, el video completo con sonido aquí mismo ----------
   var vid = document.querySelector('[data-video-local]');
-  var btnSonido = document.querySelector('[data-video-sonido]');
   if (vid) {
     var completo = false;
+    var marco = vid.parentNode;
     if (!reduce && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
         es.forEach(function (e) {
-          if (completo) return;
-          if (e.isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
-          else vid.pause();
+          if (e.isIntersecting) { if (!completo) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); } }
+          else if (!vid.paused) vid.pause();
         });
       }, { threshold: 0.35 }).observe(vid);
     }
-    if (btnSonido) btnSonido.addEventListener('click', function () {
+    var verCompleto = function () {
       if (!completo) {
         completo = true;
-        vid.pause();
+        marco.classList.add('completo');
         vid.loop = false;
-        vid.src = './video/inauguracion.mp4';
+        vid.src = 'https://skystudioslabs.com/media/yoka/inauguracion.mp4';
         vid.controls = true;
-        btnSonido.textContent = 'Reproduciendo con sonido';
+        document.querySelectorAll('[data-video-sonido].btn').forEach(function (b) { b.textContent = 'Reproduciendo con sonido'; });
       }
       vid.muted = false;
       var p = vid.play(); if (p && p.catch) p.catch(function () {});
-      vid.focus();
-    });
+      if (vid.getBoundingClientRect().top < 0 || vid.getBoundingClientRect().bottom > innerHeight) {
+        vid.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }
+    };
+    document.querySelectorAll('[data-video-sonido]').forEach(function (b) { b.addEventListener('click', verCompleto); });
   }
 })();

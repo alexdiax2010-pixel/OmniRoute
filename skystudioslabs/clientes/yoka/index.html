@@ -230,11 +230,17 @@
         </div>
       </div>
       <figure class="local-video revelar">
-        <video data-video-local muted loop playsinline preload="none" poster="./video/poster.webp" width="432" height="768"
-          aria-label="Recorrido por el local de YŌKA: el letrero, la barra de ingredientes y el torii rojo">
-          <source src="./video/local-loop.mp4" type="video/mp4">
-        </video>
-        <figcaption>Video: <a href="https://www.instagram.com/yokamexico/" target="_blank" rel="noopener noreferrer">@yokamexico</a></figcaption>
+        <div class="local-marco">
+          <video data-video-local muted loop playsinline webkit-playsinline preload="none" poster="https://skystudioslabs.com/media/yoka/poster.webp" width="432" height="768"
+            aria-label="Video de la inauguración de YŌKA: el letrero, la barra de ingredientes y el torii rojo">
+            <source src="https://skystudioslabs.com/media/yoka/local-loop.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="local-play" data-video-sonido aria-label="Reproducir el video completo con sonido">
+            <span class="local-play-icono" aria-hidden="true"></span>
+            <span class="local-play-texto">Ver con sonido</span>
+          </button>
+        </div>
+        <figcaption>Video de la inauguración · @yokamexico</figcaption>
       </figure>
     </div>
   </section>
