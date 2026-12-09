@@ -222,3 +222,29 @@ details[open] > .summary::after { transform: translateY(2px) rotate(-135deg); }
 .footerLegal { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .footerLegal a { color: var(--c-muted); text-decoration: underline; text-underline-offset: 3px; }
 .footerLegal a:hover { color: var(--c-orange); }
+
+/* ---------- Sombra verde que sigue al cursor ---------- */
+.cursorSombra {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 70;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgba(var(--k-rgb-255-138-42, 169, 196, 186), 0.5),
+    rgba(60, 85, 78, 0.32) 45%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  will-change: transform;
+}
+.cursorSombra[data-visible] { opacity: 1; }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursorSombra { display: none; }
+}

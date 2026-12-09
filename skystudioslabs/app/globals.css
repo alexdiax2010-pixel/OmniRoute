@@ -50,6 +50,13 @@
   --k-10131c: #000000;
   --k-140700: #0c2b22;      /* texto sobre botones de acento */
   --k-ffd08a: #f9f7f2;
+  --k-ffb347: #a9c4ba;
+  --k-ffe0a3: #f9f7f2;
+  --k-fff6e8: #f9f7f2;
+  --k-17120f: #06140f;
+  --k-1a1513: #0c2b22;
+  --k-7a1d08: #1e3a32;
+  --k-8a3a06: #3c554e;
 
   --radius: 14px;
   --gutter: clamp(16px, 4vw, 48px);

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/chrome/Header";
 import { Footer } from "@/components/chrome/Footer";
 import { WhatsAppFab } from "@/components/chrome/WhatsAppFab";
+import { CursorSombra } from "@/components/chrome/CursorSombra";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { alternatesPara, compartirPara, INICIO } from "@/lib/seo/metadata";
 import { professionalService, webSite } from "@/lib/seo/schema";
@@ -28,6 +29,7 @@ export default function SitioLayout({ children }: { children: React.ReactNode })
       </main>
       <Footer />
       <WhatsAppFab />
+      <CursorSombra />
     </>
   );
 }
