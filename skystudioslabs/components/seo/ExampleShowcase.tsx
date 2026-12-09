@@ -60,12 +60,12 @@ const PAGINAS: Record<"web" | "dentista" | "taller" | "barberia" | "restaurante"
     lema: ["Tu negocio", "en línea"],
     cta: "Escríbenos",
     tarjetas: ["Servicios", "Galería", "Ubicación"],
-    fondo: "#0d0d0f",
-    texto: "#f7f7f7",
-    tenue: "#3a3a42",
-    acento: "#ff6a24",
-    textoCta: "#140700",
-    tarjeta: "#18181c",
+    fondo: "#000000",
+    texto: "#f9f7f2",
+    tenue: "#3c554e",
+    acento: "#7fa396",
+    textoCta: "#0c2b22",
+    tarjeta: "#0c2b22",
     icono: iconoTienda,
     descripcion: "página de inicio de un negocio local con botón de WhatsApp, servicios, galería y ubicación",
   },
@@ -277,7 +277,7 @@ function MaquetaMaps() {
 
 function MaquetaRedes() {
   const tiles = [
-    { t: "Promo", a: "#ff5a00", b: "#ff7a2e" },
+    { t: "Promo", a: "#3c554e", b: "#a9c4ba" },
     { t: "Nuevo", a: "#6b6b6b", b: "#b5b5b5" },
     { t: "Tips", a: "#16a34a", b: "#4ade80" },
     { t: "Equipo", a: "#9333ea", b: "#c084fc" },

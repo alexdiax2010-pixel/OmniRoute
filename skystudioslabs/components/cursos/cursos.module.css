@@ -40,7 +40,7 @@
   gap: 8px;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 138, 42, 0.5);
+  border: 1px solid rgba(169, 196, 186, 0.5);
   color: var(--c-orange);
   font-weight: 700;
   font-size: var(--fs-body);
@@ -53,15 +53,15 @@
   height: 8px;
   border-radius: 50%;
   background: var(--c-orange);
-  box-shadow: 0 0 0 0 rgba(255, 138, 42, 0.7);
+  box-shadow: 0 0 0 0 rgba(169, 196, 186, 0.7);
   animation: latido 1.8s infinite;
 }
 @keyframes latido {
   70% {
-    box-shadow: 0 0 0 10px rgba(255, 138, 42, 0);
+    box-shadow: 0 0 0 10px rgba(169, 196, 186, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(255, 138, 42, 0);
+    box-shadow: 0 0 0 0 rgba(169, 196, 186, 0);
   }
 }
 
@@ -92,7 +92,7 @@
   position: absolute;
   inset: 8% 4% 0;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 138, 42, 0.45), transparent 70%);
+  background: radial-gradient(closest-side, rgba(169, 196, 186, 0.45), transparent 70%);
   filter: blur(10px);
 }
 .figura img {
@@ -156,7 +156,7 @@
   height: 44px;
   border-radius: 50%;
   background: linear-gradient(90deg, var(--c-ember), var(--c-orange));
-  color: #140700;
+  color: var(--k-140700, #0c2b22);
   font-weight: 800;
 }
 
@@ -182,7 +182,7 @@
 }
 .planDestacado {
   border-color: var(--c-orange);
-  box-shadow: 0 30px 80px -40px rgba(255, 138, 42, 0.7);
+  box-shadow: 0 30px 80px -40px rgba(169, 196, 186, 0.7);
 }
 .planSello {
   position: absolute;
@@ -191,7 +191,7 @@
   padding: 4px 12px;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--c-ember), var(--c-orange));
-  color: #140700;
+  color: var(--k-140700, #0c2b22);
   font-weight: 800;
   font-size: var(--fs-body);
 }

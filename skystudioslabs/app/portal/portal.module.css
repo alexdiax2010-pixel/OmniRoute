@@ -22,7 +22,7 @@
 .btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 22px;
   border-radius: 999px; border: 0; font-weight: 800; font-size: var(--fs-body); cursor: pointer; text-decoration: none;
-  background: linear-gradient(90deg, var(--c-ember), var(--c-orange)); color: #140700;
+  background: linear-gradient(90deg, var(--c-ember), var(--c-orange)); color: var(--k-140700, #0c2b22);
 }
 .btn:disabled { opacity: 0.6; }
 .campo { display: grid; gap: 6px; }

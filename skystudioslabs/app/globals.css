@@ -8,41 +8,48 @@
   --fs-title: 44px;
   --fs-body: 18px;
 
-  /* Paleta de marca: naranja neón protagonista + negro, gris grafito y blanco */
-  --c-bg: #121212;          /* negro */
-  --c-bg-2: #171717;
-  --c-surface: #1c1c1c;
-  --c-line: #2c2c2c;
-  --c-graphite: #6b6b6b;    /* gris grafito */
-  --c-text: #f7f7f7;        /* blanco */
-  --c-muted: #a3a3a3;       /* grafito aclarado: legible sobre negro (AA) */
-  --c-ember: #ff5a00;       /* naranja neón */
-  --c-orange: #ff7a2e;      /* naranja neón aclarado (degradados) */
-  --c-electric: #6b6b6b;    /* acento secundario: gris grafito */
-  --c-electric-2: #b5b5b5;
+  /* Paleta de marca (Sprezza): verde profundo #0C2B22, salvia #3C554E, negro #000000 y
+     blanco hueso #F9F7F2. --c-ember/--c-orange son tintes de la salvia aclarada: la salvia pura
+     no alcanza contraste AA como texto sobre negro, así que el acento legible sale de ella. */
+  --c-bg: #000000;          /* negro */
+  --c-bg-2: #06140f;
+  --c-surface: #0c2b22;     /* verde profundo */
+  --c-line: #1e3a32;
+  --c-graphite: #3c554e;    /* salvia */
+  --c-text: #f9f7f2;        /* blanco hueso */
+  --c-muted: #a3b3ad;       /* salvia aclarada: legible sobre negro y verde (AA) */
+  --c-ember: #7fa396;       /* acento: salvia aclarada */
+  --c-orange: #a9c4ba;      /* acento claro (degradados) */
+  --c-electric: #3c554e;    /* acento secundario: salvia */
+  --c-electric-2: #a9c4ba;
   --c-ok: #3ddc84;
 
-  --glow-ember: radial-gradient(closest-side, rgba(255, 90, 0, 0.55), rgba(255, 122, 46, 0.18) 55%, transparent 100%);
-  --glow-electric: radial-gradient(closest-side, rgba(247, 247, 247, 0.14), rgba(107, 107, 107, 0.08) 55%, transparent 100%);
+  --glow-ember: radial-gradient(closest-side, rgba(127, 163, 150, 0.5), rgba(60, 85, 78, 0.22) 55%, transparent 100%);
+  --glow-electric: radial-gradient(closest-side, rgba(249, 247, 242, 0.12), rgba(60, 85, 78, 0.1) 55%, transparent 100%);
 
   /* Colores sueltos usados en módulos (var(--k-…, respaldo)), alineados a la paleta */
-  --k-rgb-255-74-28: 255, 90, 0;
-  --k-rgb-255-138-42: 255, 122, 46;
-  --k-rgb-255-106-32: 255, 106, 20;
-  --k-rgb-47-107-255: 255, 90, 0;
-  --k-rgb-127-166-255: 181, 181, 181;
-  --k-rgb-5-5-5: 18, 18, 18;
-  --k-rgb-13-13-15: 23, 23, 23;
-  --k-rgb-20-20-23: 28, 28, 28;
-  --k-rgb-38-38-43: 44, 44, 44;
-  --k-f4f1ec: #f7f7f7;
-  --k-1f4fd1: #3a3a3a;
-  --k-0a1020: #121212;
-  --k-2c3c66: #2c2c2c;
-  --k-3f5fb0: #6b6b6b;
-  --k-101a33: #1f1f1f;
-  --k-0b1226: #1a1a1a;
-  --k-10131c: #121212;
+  --k-rgb-255-74-28: 127, 163, 150;
+  --k-rgb-255-138-42: 169, 196, 186;
+  --k-rgb-255-106-32: 127, 163, 150;
+  --k-rgb-47-107-255: 127, 163, 150;
+  --k-rgb-127-166-255: 169, 196, 186;
+  --k-rgb-255-220-160: 249, 247, 242;
+  --k-rgb-255-180-90: 169, 196, 186;
+  --k-rgb-255-170-90: 169, 196, 186;
+  --k-rgb-5-5-5: 0, 0, 0;
+  --k-rgb-13-13-15: 6, 20, 15;
+  --k-rgb-20-20-23: 12, 43, 34;
+  --k-rgb-38-38-43: 30, 58, 50;
+  --k-f4f1ec: #f9f7f2;
+  --k-1f4fd1: #3c554e;
+  --k-0a1020: #000000;
+  --k-2c3c66: #1e3a32;
+  --k-3f5fb0: #3c554e;
+  --k-101a33: #0c2b22;
+  --k-0b1226: #06140f;
+  --k-10131c: #000000;
+  --k-140700: #0c2b22;      /* texto sobre botones de acento */
+  --k-ffd08a: #f9f7f2;
 
   --radius: 14px;
   --gutter: clamp(16px, 4vw, 48px);

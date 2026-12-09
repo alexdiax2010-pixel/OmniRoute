@@ -27,8 +27,8 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "flex-end",
           padding: "72px 80px",
-          background: "#121212",
-          color: "#f7f7f7",
+          background: "#000000",
+          color: "#f9f7f2",
           position: "relative",
           fontFamily: anton ? "Anton" : "sans-serif",
         }}
@@ -53,17 +53,17 @@ export default async function Image() {
             height: 130,
             borderTopLeftRadius: 130,
             borderTopRightRadius: 130,
-            background: "linear-gradient(135deg, #ff7a2e, #ff5a00)",
+            background: "linear-gradient(135deg, #a9c4ba, #3c554e)",
           }}
         />
-        <div style={{ position: "absolute", right: 120, top: 186, width: 340, height: 10, borderRadius: 5, background: "#f7f7f7" }} />
+        <div style={{ position: "absolute", right: 120, top: 186, width: 340, height: 10, borderRadius: 5, background: "#f9f7f2" }} />
         <div style={{ display: "flex", fontSize: 150, lineHeight: 0.9, textTransform: "uppercase", letterSpacing: -1 }}>
           SKY STUDIOS LABS
         </div>
         <div style={{ display: "flex", marginTop: 28, fontSize: 64, textTransform: "uppercase" }}>
-          <span style={{ color: "#ff6a24" }}>Páginas que venden</span>
+          <span style={{ color: "#7fa396" }}>Páginas que venden</span>
         </div>
-        <div style={{ display: "flex", marginTop: 18, fontSize: 30, color: "#a8a39b", fontFamily: "sans-serif" }}>
+        <div style={{ display: "flex", marginTop: 18, fontSize: 30, color: "#a3b3ad", fontFamily: "sans-serif" }}>
           Todo México · Boceto gratis
         </div>
       </div>
