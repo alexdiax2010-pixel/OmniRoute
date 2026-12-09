@@ -41,6 +41,7 @@ export async function GET(request: NextRequest, { params }: Ctx) {
   return servirArchivo({
     carpeta: sitio.carpeta,
     segmentos,
+    rango: request.headers.get("range"),
     prefijo: `/${sitio.slug}/`,
     root,
     transformarHtml: (html) => catalogo(inyectarFranja(inyectarNoindex(html))),

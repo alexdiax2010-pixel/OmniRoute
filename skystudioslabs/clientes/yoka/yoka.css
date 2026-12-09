@@ -273,6 +273,20 @@ section { position: relative; }
 .qr figcaption { margin-top: 26px; font-weight: 800; }
 @media (max-width: 860px) { .menu-caja { grid-template-columns: 1fr; } }
 
+/* ---------- El local (video) ---------- */
+.local { background: var(--negro); color: #fff; padding: clamp(80px, 11vw, 140px) 0; overflow: hidden; }
+.local .lead { color: #cfc8c1; }
+.local-caja { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.local-video { margin: 0; justify-self: center; width: min(360px, 100%); }
+.local-video video {
+  display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover;
+  border-radius: 28px; background: #000; box-shadow: 0 0 0 6px #262626, 0 40px 80px -30px rgba(227, 32, 27, 0.55);
+}
+.local-video figcaption { margin-top: 14px; text-align: center; font-size: 14px; color: #9b948d; }
+.local-video figcaption a { color: #fff; }
+.local .btn-claro { border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 860px) { .local-caja { grid-template-columns: 1fr; } .local-video { width: min(320px, 100%); } }
+
 /* ---------- Ubicación ---------- */
 .ubi-caja { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
 .datos { margin: 34px 0 0; display: grid; gap: 18px; }

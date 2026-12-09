@@ -90,6 +90,8 @@ const TIPOS: Record<string, string> = {
   txt: "text/plain; charset=utf-8",
   xml: "application/xml; charset=utf-8",
   pdf: "application/pdf",
+  mp4: "video/mp4",
+  webm: "video/webm",
   webmanifest: "application/manifest+json",
 };
 
@@ -341,7 +343,47 @@ export type OpcionesServir = {
   /** transformación HTML adicional (franja, noindex, canonical…) */
   transformarHtml?: (html: string, rel: string) => string;
   cabecerasExtra?: Record<string, string>;
+  /** cabecera Range de la petición (los <video> la mandan; Safari la exige) */
+  rango?: string | null;
 };
+
+/**
+ * Tope por respuesta parcial: las funciones de Vercel no pueden responder más de ~4.5 MB,
+ * así que un video se entrega en trozos (206) y el navegador pide el siguiente.
+ */
+export const MAX_TROZO = 2 * 1024 * 1024;
+
+/**
+ * Interpreta "bytes=a-b" / "bytes=a-" / "bytes=-n" contra un archivo de `total` bytes.
+ * null = sin cabecera o con formato que no entendemos (se sirve entero);
+ * "fuera" = rango imposible (416). El fin se recorta a `max` bytes desde el inicio.
+ */
+export function rangoBytes(
+  cabecera: string | null | undefined,
+  total: number,
+  max = MAX_TROZO
+): { inicio: number; fin: number } | "fuera" | null {
+  if (!cabecera) return null;
+  const m = /^bytes=(\d*)-(\d*)$/.exec(cabecera.trim());
+  if (!m || (m[1] === "" && m[2] === "")) return null;
+  let inicio: number;
+  let fin: number;
+  if (m[1] === "") {
+    const n = Number(m[2]);
+    if (n === 0) return "fuera";
+    inicio = Math.max(0, total - n);
+    fin = total - 1;
+  } else {
+    inicio = Number(m[1]);
+    fin = m[2] === "" ? total - 1 : Math.min(Number(m[2]), total - 1);
+  }
+  if (inicio >= total || fin < inicio) return "fuera";
+  return { inicio, fin: Math.min(fin, inicio + max - 1) };
+}
+
+function esVideo(tipo: string): boolean {
+  return tipo.startsWith("video/");
+}
 
 export const CACHE_HTML = "public, max-age=0, s-maxage=60, stale-while-revalidate=300";
 export const CACHE_ASSET = "public, max-age=86400";
@@ -369,6 +411,8 @@ export async function servirArchivo(op: OpcionesServir): Promise<Response> {
     });
   }
 
+  if (esVideo(tipo)) return servirVideo(archivo.ruta, tipo, op.rango, extra);
+
   const buf = await fs.readFile(archivo.ruta);
   return new Response(new Uint8Array(buf), {
     status: 200,
@@ -379,6 +423,43 @@ export async function servirArchivo(op: OpcionesServir): Promise<Response> {
       ...extra,
     },
   });
+}
+
+/** Video por trozos: siempre 206 (sin Range se entrega el primer trozo) para no pasar el tope. */
+async function servirVideo(
+  ruta: string,
+  tipo: string,
+  cabecera: string | null | undefined,
+  extra: Record<string, string>
+): Promise<Response> {
+  const fh = await fs.open(ruta, "r");
+  try {
+    const { size: total } = await fh.stat();
+    const r = rangoBytes(cabecera ?? "bytes=0-", total);
+    if (r === "fuera") {
+      return new Response(null, {
+        status: 416,
+        headers: { "content-range": `bytes */${total}`, "accept-ranges": "bytes", ...extra },
+      });
+    }
+    const { inicio, fin } = r ?? { inicio: 0, fin: Math.min(total, MAX_TROZO) - 1 };
+    const largo = fin - inicio + 1;
+    const buf = new Uint8Array(largo);
+    await fh.read(buf, 0, largo, inicio);
+    return new Response(buf, {
+      status: 206,
+      headers: {
+        "content-type": tipo,
+        "content-length": String(largo),
+        "content-range": `bytes ${inicio}-${fin}/${total}`,
+        "accept-ranges": "bytes",
+        "cache-control": CACHE_ASSET,
+        ...extra,
+      },
+    });
+  } finally {
+    await fh.close();
+  }
 }
 
 /** Dominio raíz configurado. */

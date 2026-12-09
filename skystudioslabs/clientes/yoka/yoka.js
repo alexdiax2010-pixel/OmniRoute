@@ -221,4 +221,32 @@
     window.addEventListener('scroll', marcar, { passive: true });
     marcar();
   }
+  // ---------- Video del local: clip corto en bucle; con sonido, el video completo ----------
+  var vid = document.querySelector('[data-video-local]');
+  var btnSonido = document.querySelector('[data-video-sonido]');
+  if (vid) {
+    var completo = false;
+    if (!reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (completo) return;
+          if (e.isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+          else vid.pause();
+        });
+      }, { threshold: 0.35 }).observe(vid);
+    }
+    if (btnSonido) btnSonido.addEventListener('click', function () {
+      if (!completo) {
+        completo = true;
+        vid.pause();
+        vid.loop = false;
+        vid.src = './video/inauguracion.mp4';
+        vid.controls = true;
+        btnSonido.textContent = 'Reproduciendo con sonido';
+      }
+      vid.muted = false;
+      var p = vid.play(); if (p && p.catch) p.catch(function () {});
+      vid.focus();
+    });
+  }
 })();

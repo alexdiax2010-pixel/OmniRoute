@@ -55,6 +55,7 @@ export async function GET(request: NextRequest, { params }: Ctx) {
   return servirArchivo({
     carpeta: sitio.carpeta,
     segmentos,
+    rango: request.headers.get("range"),
     prefijo,
     root,
     transformarHtml: (html, rel) => catalogo(inyectarCanonical(html, `${origenCanonico}/${rutaCanonica(rel)}`)),
