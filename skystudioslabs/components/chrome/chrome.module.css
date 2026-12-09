@@ -229,14 +229,15 @@ details[open] > .summary::after { transform: translateY(2px) rotate(-135deg); }
   left: 0;
   top: 0;
   z-index: 70;
-  width: 440px;
-  height: 440px;
+  width: 220px;
+  height: 220px;
   border-radius: 50%;
   pointer-events: none;
   background: radial-gradient(
     closest-side,
-    rgba(var(--k-rgb-255-138-42, 169, 196, 186), 0.5),
-    rgba(60, 85, 78, 0.32) 45%,
+    rgba(var(--k-rgb-255-138-42, 169, 196, 186), 0.75),
+    rgba(var(--k-rgb-255-74-28, 127, 163, 150), 0.45) 30%,
+    rgba(60, 85, 78, 0.18) 62%,
     transparent 100%
   );
   mix-blend-mode: screen;

@@ -49,7 +49,7 @@ export function CursorSombra() {
         el.dataset.visible = "1";
       }
       const t = e.target as Element | null;
-      meta = t?.closest?.("a, button, [role='button'], summary, input, textarea, select") ? 1.6 : 1;
+      meta = t?.closest?.("a, button, [role='button'], summary, input, textarea, select") ? 1.45 : 1;
       animar();
     };
     const salir = () => {
