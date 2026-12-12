@@ -61,6 +61,8 @@ h1 i, h2 i, .lt { font-style: italic; }
 
 /* Aviso arriba */
 .ribbon { position: relative; z-index: 45; background: var(--c1); color: var(--c5); font-size: 12.5px; font-weight: 500; text-align: center; padding: 7px 16px; }
+/* Una sola línea siempre: el menú fijo se coloca justo debajo (top: 44px) y una franja de 2-3 líneas lo tapaba en alemán/inglés en celular. */
+.ribbon { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ============ Barra en píldora ============ */
 .nav {
