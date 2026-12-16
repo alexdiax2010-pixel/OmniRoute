@@ -1,125 +1,207 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Espacio Abierto · Col. Americana</title>
-<meta name="description" content="Espacio Abierto en Col. Americana. Mesas al aire libre en un andador lleno de plantas. Desayunos, matcha y café para quedarte un rato.">
-<meta property="og:type" content="website"><meta property="og:title" content="Espacio Abierto · Col. Americana"><meta property="og:description" content="Mesas al aire libre en un andador lleno de plantas. Desayunos, matcha y café para quedarte un rato.">
-<meta property="og:image" content="https://propuesta.skystudioslabs.com/espacio-abierto/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://propuesta.skystudioslabs.com/espacio-abierto">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f5eee3">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espacio Abierto · Café y jardín en la Americana</title>
+<meta name="description" content="Café de especialidad, desayunos y arte local en un jardín de la colonia Americana, Guadalajara. Simón Bolívar 320.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Espacio Abierto · Una mañana sin prisa">
+<meta property="og:description" content="Café de especialidad y desayunos en un jardín de la Americana, Guadalajara.">
+<meta property="og:image" content="https://propuesta.skystudioslabs.com/espacio-abierto/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://propuesta.skystudioslabs.com/espacio-abierto">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b1f17">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--bg:#f5eee3;--bg2:#ebe1d2;--fg:#2a1c12;--mu:#6f5d4d;--ac:#3f6b4a;--on:#fff;--hd:'Fraunces', serif;--bd:'Inter', sans-serif;--line:color-mix(in srgb,var(--fg) 14%,transparent)}
+:root{--esp:#2b1f17;--esp2:#3a2a20;--crema:#f4ede3;--arena:#e8dccd;--taupe:#d8c4b4;--cara:#c9a77c;--tinta:#2b1f17;--mu:#7a6656;--verde:#4d6b4f;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--bd);overflow-x:clip;padding-bottom:76px}
-a{color:inherit;text-decoration:none}.wrap{width:min(1180px,100% - 40px);margin:0 auto}
-h1,h2{font-family:var(--hd);font-weight:500;text-transform:none;letter-spacing:-.01em}
-h2{font-size:clamp(32px,5vw,60px);line-height:1;margin-bottom:28px}
-.btn{display:inline-flex;gap:10px;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;font-weight:700;background:var(--ac);color:var(--on);transition:transform .25s}
-.btn:hover{transform:translateY(-2px)}.btn.o{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
-.btn svg{width:20px;height:20px}
-section{padding:88px 0}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+body{background:var(--crema);color:var(--tinta);font:300 17px/1.7 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}
+.w{width:min(1240px,100% - 48px);margin:0 auto}
+.cap{font:500 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1.02}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border:1px solid currentColor;border-radius:99px;font:500 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;transition:background .3s,color .3s}
+.pill:hover{background:var(--cara);border-color:var(--cara);color:var(--esp)}
+.pill svg{width:14px;height:14px}
+.rv{transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .rv{opacity:0;transform:translateY(36px)}.js .rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
 
 <style>
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:12px}
-nav b{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-nav .links{display:flex;gap:22px;font-size:14px;color:var(--mu)}nav .links a:hover{color:var(--fg)}
-nav .btn{min-height:40px;padding:0 16px;font-size:14px}
-@media(max-width:760px){nav .links{display:none}}
+.nav{position:absolute;top:0;left:0;right:0;z-index:20;color:var(--crema)}
+.nav .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:96px}
+.links{display:flex;gap:30px}.links a{font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;opacity:.8}.links a:hover{opacity:1}
+.logo{text-align:center}.logo b{display:block;font:500 25px/1 var(--serif);letter-spacing:.34em;text-transform:uppercase;padding-left:.34em}
+.logo small{display:block;margin-top:7px;font:400 9px/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;opacity:.65}
+.nav .r{display:flex;justify-content:flex-end;gap:14px;align-items:center}.nav .pill{min-height:40px;padding:0 20px}
+.ig{width:40px;height:40px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;opacity:.85}.ig svg{width:16px;height:16px}
+@media(max-width:860px){.links{display:none}.nav .w{grid-template-columns:1fr auto;height:76px}.logo{text-align:left}.logo b{font-size:19px;padding-left:0}.nav .r .pill{display:none}}
 </style>
-<nav><div class="wrap"><b>Espacio Abierto</b><div class="links"><a href="#servicios">La carta</a><a href="#horario">Horario</a><a href="#ubicacion">Ubicación</a></div><a class="btn" href="https://wa.me/523311745731?text=Hola%2C%20quiero%20agendar%20una%20cita">Agendar</a></div></nav>
+<nav class="nav"><div class="w">
+<div class="links"><a href="#carta">La carta</a><a href="#jardin">El jardín</a><a href="#visita">Visítanos</a></div>
+<a class="logo" href="#"><b>Espacio Abierto</b><small>Café · Jardín · Arte</small></a>
+<div class="r"><a class="pill" href="https://wa.me/523311745731?text=Hola%2C%20quiero%20reservar%20una%20mesa">Reservar</a>
+<a class="ig" href="https://www.instagram.com/_espacio_abierto_/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a></div>
+</div></nav>
 
 <style>
-.hero{position:relative;overflow:hidden;padding:56px 0 64px;min-height:min(78svh,760px);display:flex;align-items:center}
-.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
-.hero.stack .wrap{grid-template-columns:1fr;text-align:left}.hero.stack .art{position:absolute;right:-60px;top:20px;width:min(340px,50vw);opacity:.18}
-.chip{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px;background:var(--bg2);border:1px solid var(--line)}
-.chip .st{color:#f5b301;letter-spacing:1px}
-.kick{margin:22px 0 14px;color:var(--ac);font-weight:600;font-size:15px}
-h1{font-size:clamp(44px,8.6vw,118px);line-height:.95}
-h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.04em}
-.js h1 .w>span{display:inline-block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*80ms + 120ms)}
-@keyframes up{to{transform:none}}
-.lead{max-width:560px;margin:24px 0 32px;font-size:clamp(17px,1.6vw,20px);color:var(--mu)}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-.art svg{width:100%;height:auto;display:block}.hp{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:28px;display:block;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
-.pole{animation:pole 6s linear infinite}@keyframes pole{to{transform:translateY(-86px)}}
-.steam{stroke-dasharray:6 14;animation:steam 3s linear infinite}.d2{animation-delay:.6s}.d3{animation-delay:1.2s}@keyframes steam{to{stroke-dashoffset:-40}}
-.spark{transform-origin:300px 148px;animation:spark 2.4s ease-in-out infinite}@keyframes spark{50%{transform:scale(.6) rotate(45deg);opacity:.5}}
-@media(max-width:820px){.hero{min-height:auto;padding:32px 0 44px}.hero .wrap{grid-template-columns:1fr}.hero .art,.hero.stack .art{position:absolute;right:-18px;top:14px;width:120px;opacity:.22;pointer-events:none;z-index:0}.hero .wrap>div:first-child{position:relative;z-index:1}.hero .art.photo{position:static;width:100%;opacity:1;order:2;margin-top:28px}.hero .art.photo .hp{aspect-ratio:4/3}.chip{max-width:none}.chip{max-width:calc(100% - 110px)}}
+.hero{position:relative;background:radial-gradient(120% 90% at 75% 40%,#4a3426 0%,var(--esp) 60%);color:var(--crema);min-height:min(100svh,900px);overflow:hidden}
+.slides{position:relative;min-height:inherit}
+.slide{position:absolute;inset:0;display:flex;align-items:center;transition:opacity 1.1s ease,visibility 1.1s}
+.slide:not(.act){opacity:0;visibility:hidden}
+.slide .w{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;padding:130px 0 120px}
+.slide .cap{color:var(--cara)}
+.slide h1{font-size:clamp(48px,6.6vw,96px);margin:22px 0 26px}
+.slide p{max-width:420px;color:#d9cbbb;margin-bottom:34px}
+.ph{position:relative;justify-self:center;width:min(520px,100%)}
+.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50% 50% 46% 54%/52% 48% 52% 48%;box-shadow:0 50px 90px -40px rgba(0,0,0,.8)}
+.act .ph img{animation:flo 7s ease-in-out infinite}@keyframes flo{50%{transform:translateY(-14px) rotate(-1deg)}}
+.rib{position:absolute;inset:-12% -18% -12% -10%;pointer-events:none;z-index:-0}
+.rib path{fill:none;stroke:url(#g);stroke-width:46;stroke-linecap:round;stroke-dasharray:1600;stroke-dashoffset:1600}
+.act .rib path{animation:draw 2.6s .2s cubic-bezier(.6,.1,.2,1) forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.ph img{position:relative;z-index:1}
+.ctrl{position:absolute;left:0;right:0;bottom:38px;z-index:5}
+.ctrl .w{display:flex;justify-content:space-between;align-items:center}
+.dots{display:flex;gap:10px}.dots button{width:8px;height:8px;border-radius:99px;border:0;background:rgba(244,237,227,.35);cursor:pointer;transition:width .4s,background .4s}
+.dots button[aria-current=true]{width:30px;background:var(--cara)}
+.arr{display:flex;gap:10px}.arr button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(244,237,227,.4);background:none;color:var(--crema);cursor:pointer;font-size:18px}
+.arr button:hover{border-color:var(--cara);color:var(--cara)}
+@media(max-width:860px){.rib{display:none}.hero{min-height:auto}.slides{min-height:0;display:grid}.slide{position:relative;inset:auto;grid-area:1/1}.slide .w{grid-template-columns:1fr;padding:104px 0 110px;gap:26px}.ph{order:-1;width:min(300px,78vw)}.slide h1{margin:16px 0 18px}}
 </style>
-<header class="hero split"><div class="wrap">
-<div><span class="chip"><span class="st">★</span> 4.3 en Google · 471 reseñas</span>
-<p class="kick">Cafetería en Col. Americana</p>
-<h1><span class="w"><span style="--i:0">Café</span></span> <span class="w"><span style="--i:1">entre</span></span> <span class="w"><span style="--i:2">árboles,</span></span> <span class="w"><span style="--i:3">en</span></span> <span class="w"><span style="--i:4">plena</span></span> <span class="w"><span style="--i:5">Americana.</span></span> </h1>
-<p class="lead">Mesas al aire libre en un andador lleno de plantas. Desayunos, matcha y café para quedarte un rato.</p>
-<div class="ctas"><a class="btn" href="https://wa.me/523311745731?text=Hola%2C%20quiero%20agendar%20una%20cita"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Escríbenos por WhatsApp</a><a class="btn o" href="#ubicacion">Cómo llegar</a></div></div>
-<div class="art photo"><img class="hp" src="f1.webp" alt="Espacio Abierto" width="394" height="394"></div>
-</div></header>
+<header class="hero" aria-roledescription="carrusel">
+<div class="slides">
+<section class="slide act" aria-label="1 de 3"><div class="w">
+<div><span class="cap">Espacio Abierto · Col. Americana</span><h1>Una mañana<br>sin prisa</h1>
+<p>Café de especialidad, libros y arte local, con la luz que entra despacio entre los árboles.</p>
+<a class="pill" href="#carta">Ver la carta <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></div>
+<div class="ph"><svg class="rib" viewBox="0 0 600 600" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8a5a3b"/><stop offset=".5" stop-color="#c9a77c"/><stop offset="1" stop-color="#5a3a26"/></linearGradient></defs><path d="M560 40C420 120 600 300 430 360S120 300 160 470 420 600 500 520"/></svg>
+<img src="e1.webp" alt="Capuchino con arte latte junto a un libro abierto en Espacio Abierto" width="502" height="477"></div>
+</div></section>
+<section class="slide" aria-label="2 de 3"><div class="w">
+<div><span class="cap">Desayunos en el jardín</span><h1>La mesa<br>ya está lista</h1>
+<p>Toast de temporada, pancakes de la casa y café recién hecho bajo la sombra del jardín.</p>
+<a class="pill" href="#jardin">Conoce el jardín <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></div>
+<div class="ph"><svg class="rib" viewBox="0 0 600 600" aria-hidden="true"><path d="M40 80C200 20 260 220 420 160S620 300 520 420 260 560 120 500"/></svg>
+<img src="e2.webp" alt="Toast con higos frescos y pistache en Espacio Abierto" width="503" height="477"></div>
+</div></section>
+<section class="slide" aria-label="3 de 3"><div class="w">
+<div><span class="cap">Jueves a sábado hasta las 9 pm</span><h1>Nos quedamos<br>hasta la noche</h1>
+<p>Toast de salmón, una copa de vino blanco o un café frío. Ven a tu propio ritmo.</p>
+<a class="pill" href="#visita">Ver horario <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></div>
+<div class="ph"><svg class="rib" viewBox="0 0 600 600" aria-hidden="true"><path d="M580 520C420 600 300 420 180 460S-20 300 120 180 420 40 520 120"/></svg>
+<img src="e6.webp" alt="Toast de salmón con manzana verde y eneldo en Espacio Abierto" width="502" height="478"></div>
+</div></section>
+</div>
+<div class="ctrl"><div class="w"><div class="dots" role="tablist"><button aria-label="Diapositiva 1" aria-current="true"></button><button aria-label="Diapositiva 2"></button><button aria-label="Diapositiva 3"></button></div>
+<div class="arr"><button aria-label="Anterior" data-d="-1">←</button><button aria-label="Siguiente" data-d="1">→</button></div></div></div>
+</header>
 
 <style>
-.marq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;white-space:nowrap;background:var(--bg2)}
-.marq div{display:inline-flex;gap:28px;font-family:var(--hd);font-size:clamp(22px,3.2vw,38px);text-transform:none;animation:mq 40s linear infinite;padding-right:28px}
-.marq i{color:var(--ac);font-style:normal}@keyframes mq{to{transform:translateX(-100%)}}
+.jar{padding:120px 0;background:var(--crema)}
+.jar .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.arch{border-radius:300px 300px 24px 24px;overflow:hidden;aspect-ratio:4/5}.arch img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s}.arch:hover img{transform:scale(1.04)}
+.jar .cap{color:var(--mu)}.jar h2{font-size:clamp(40px,5vw,68px);margin:16px 0 22px}
+.jar p{color:var(--mu);max-width:520px;margin-bottom:36px}
+.cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(43,31,23,.5)}
+.card img{width:100%;aspect-ratio:1;object-fit:cover}
+.card div{padding:16px 18px 20px}.card b{display:block;font:500 21px/1.15 var(--serif);text-transform:uppercase;letter-spacing:.02em}.card span{font-size:14px;color:var(--mu)}
+@media(max-width:860px){.jar{padding:80px 0}.jar .w{grid-template-columns:1fr;gap:40px}.arch{max-width:380px}.cards{grid-auto-columns:72%}}
 </style>
-<div class="marq"><div><span>Café de especialidad</span><i>✦</i><span>Matcha latte</span><i>✦</i><span>Desayunos</span><i>✦</i><span>Jugos y smoothies</span><i>✦</i><span>Pet friendly</span><i>✦</i></div><div aria-hidden="true"><span>Café de especialidad</span><i>✦</i><span>Matcha latte</span><i>✦</i><span>Desayunos</span><i>✦</i><span>Jugos y smoothies</span><i>✦</i><span>Pet friendly</span><i>✦</i></div></div>
+<section class="jar" id="jardin"><div class="w">
+<div class="arch rv"><img src="e3.webp" alt="Jardín de Espacio Abierto con mesas al aire libre y plantas" width="502" height="477" loading="lazy"></div>
+<div class="rv" id="carta"><span class="cap">El jardín · La carta</span><h2>Un respiro en<br>la Americana</h2>
+<p>Un andador lleno de plantas, mesas a la sombra y paredes con arte local. Aquí vienes por tu taza favorita, por el libro pendiente o para avanzar tus proyectos con otro escritorio. Pet friendly.</p>
+<div class="cards">
+<article class="card"><img src="e2.webp" alt="Toast de higos" width="503" height="477" loading="lazy"><div><b>Toast de higos</b><span>Pan artesanal, queso fresco, higo y pistache.</span></div></article>
+<article class="card"><img src="e5.webp" alt="Pancakes de requesón" width="503" height="478" loading="lazy"><div><b>Pancakes de requesón</b><span>Plátano, cardamomo y fruta de temporada.</span></div></article>
+<article class="card"><img src="e6.webp" alt="Toast de salmón" width="502" height="478" loading="lazy"><div><b>Toast de salmón</b><span>Manzana verde, eneldo y mostaza antigua.</span></div></article>
+<article class="card"><img src="e1.webp" alt="Capuchino" width="502" height="477" loading="lazy"><div><b>Café de especialidad</b><span>Espresso, filtrados y matcha latte.</span></div></article>
+</div></div>
+</div></section>
 
 <style>
-.svc{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 48px}
-.svc li{display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
-.svc .n{color:var(--ac);font-weight:700;font-size:14px;padding-top:5px}
-.svc b{font-size:clamp(19px,2vw,23px);font-weight:600;display:block}.svc p{color:var(--mu);font-size:15px}
-.note{margin-top:22px;color:var(--mu);font-size:15px}
+.sig{background:var(--taupe);padding:110px 0 90px;overflow:hidden}
+.sig .w{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.sig .cap{color:#6b5444}.sig h2{font-size:clamp(40px,5vw,70px);margin:16px 0 20px}.sig p{color:#5f4b3d;max-width:440px;margin-bottom:34px}
+.feat{position:relative;justify-self:center;width:min(500px,100%)}
+.feat img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 60px 80px -50px rgba(43,31,23,.75);transition:opacity .5s}
+.sig .w.thumbs{display:flex;gap:14px;justify-content:center;margin-top:56px;flex-wrap:wrap}
+.thumbs button{width:96px;height:96px;border-radius:16px;overflow:hidden;border:2px solid transparent;padding:0;background:none;cursor:pointer;opacity:.6;transition:opacity .3s,border-color .3s}
+.thumbs button[aria-pressed=true]{opacity:1;border-color:var(--esp)}.thumbs img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.sig{padding:80px 0 70px}.sig .w{grid-template-columns:1fr}.feat{order:-1;width:min(320px,80vw)}.thumbs button{width:72px;height:72px}}
 </style>
-<section id="servicios"><div class="wrap"><h2>La carta</h2><ul class="svc"><li><span class="n">01</span><div><b>Café de especialidad</b><p>Espresso y filtrados.</p></div></li><li><span class="n">02</span><div><b>Matcha latte</b><p>De los favoritos.</p></div></li><li><span class="n">03</span><div><b>Desayunos</b><p>Completos y bowls.</p></div></li><li><span class="n">04</span><div><b>Jugos y smoothies</b><p>Verde, mango y más.</p></div></li><li><span class="n">05</span><div><b>Pet friendly</b><p>Trae a tu perro.</p></div></li></ul>
-<p class="note">Precios y disponibilidad por WhatsApp. Respondemos en el horario de atención.</p></div></section>
+<section class="sig"><div class="w">
+<div class="rv"><span class="cap">La firma de la casa</span><h2 id="sig-t">Pancakes de<br>requesón</h2>
+<p id="sig-p">Los clásicos de quienes ya conocen la casa: suaves, con plátano y cardamomo, fruta fresca de temporada y un toque de azúcar glass.</p>
+<a class="pill" href="https://wa.me/523311745731?text=Hola%2C%20quiero%20reservar%20una%20mesa">Reservar mesa <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></div>
+<div class="feat rv"><img id="sig-i" src="e5.webp" alt="Pancakes de requesón con fruta" width="503" height="478" loading="lazy"></div>
+</div>
+<div class="w thumbs" role="group" aria-label="Platillos">
+<button aria-pressed="true" data-i="e5.webp" data-t="Pancakes de<br>requesón" data-p="Los clásicos de quienes ya conocen la casa: suaves, con plátano y cardamomo, fruta fresca de temporada y un toque de azúcar glass."><img src="e5.webp" alt="Pancakes" loading="lazy"></button>
+<button aria-pressed="false" data-i="e6.webp" data-t="Toast de<br>salmón" data-p="Sobre pan artesanal, con láminas de manzana verde, cebolla morada, eneldo fresco y mostaza antigua. Ideal con vino blanco o café frío."><img src="e6.webp" alt="Toast de salmón" loading="lazy"></button>
+<button aria-pressed="false" data-i="e2.webp" data-t="Toast de<br>higos" data-p="Pan artesanal con queso fresco, higos de temporada, pistache y un hilo de miel. Para desayunar sin prisa en el jardín."><img src="e2.webp" alt="Toast de higos" loading="lazy"></button>
+<button aria-pressed="false" data-i="e1.webp" data-t="Café de<br>especialidad" data-p="Espresso, métodos de filtrado y matcha latte, servidos con calma. El pretexto perfecto para quedarte un rato más."><img src="e1.webp" alt="Capuchino" loading="lazy"></button>
+</div></section>
 
 <style>
-.rev{background:var(--ac);color:var(--on);padding:72px 0}
-.rev .wrap{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
-.big{font-family:var(--hd);font-size:clamp(84px,13vw,170px);line-height:.85}
-.rev h3{font-size:clamp(22px,2.6vw,32px);font-weight:700;margin-bottom:14px}
-.rev ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px}.rev li{padding:10px 16px;border-radius:99px;border:1.5px solid currentColor;font-weight:600;font-size:15px}
-@media(max-width:700px){.rev .wrap{grid-template-columns:1fr;gap:18px}}
+.rat{background:var(--esp);color:var(--crema);padding:90px 0;text-align:center}
+.rat .n{font:400 clamp(90px,12vw,150px)/.9 var(--serif)}.rat .n span{color:var(--cara);font-size:.4em;vertical-align:.9em;margin-left:6px}
+.rat p{margin:14px 0 30px;color:#d9cbbb}.rat ul{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.rat li{border:1px solid rgba(244,237,227,.35);border-radius:99px;padding:10px 20px;font:500 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
 </style>
-<section class="rev"><div class="wrap"><div class="big">4.3</div>
-<div><h3>471 reseñas en Google. Esto es lo que más destacan:</h3><ul><li>Rodeado de plantas</li><li>Pet friendly</li><li>Bueno para trabajar</li></ul></div></div></section>
+<section class="rat"><div class="w rv"><div class="n">4.3<span>★</span></div><p>471 reseñas en Google · 21 mil seguidores en Instagram</p>
+<ul><li>Rodeado de plantas</li><li>Pet friendly</li><li>Ideal para trabajar</li><li>Matcha latte</li></ul></div></section>
 
 <style>
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.ph{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;color:var(--mu);background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 38%,var(--bg2)),var(--bg2));filter:hue-rotate(var(--r))}
-.ph svg{width:34px;height:34px;opacity:.55}.gp{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block}
-.galtop{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}.galtop h2{margin:0}
-.galtop p{color:var(--mu);max-width:420px}
+.vis{padding:110px 0;background:var(--arena)}
+.vis .w{display:grid;grid-template-columns:1fr 1.15fr;gap:48px}
+.vis h2{font-size:clamp(40px,5vw,66px);margin:16px 0 30px}.vis .cap{color:var(--mu)}
+.vis h3{font:500 12px/1 var(--sans);letter-spacing:.26em;color:var(--mu);margin:0 0 8px}.vis .blk{margin-bottom:26px}.vis .blk p{font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{padding:10px 0;border-bottom:1px solid rgba(43,31,23,.15);font-weight:400;text-align:left}td{text-align:right;color:var(--mu)}
+tr.hoy th,tr.hoy td{color:var(--esp);font-weight:500}tr.hoy th::after{content:" · hoy";color:var(--verde);font-size:13px}
+.map{border-radius:24px;overflow:hidden;min-height:440px;background:var(--taupe)}.map iframe{width:100%;height:100%;min-height:440px;border:0;display:block;filter:sepia(.25) saturate(.85)}
+@media(max-width:860px){.vis{padding:80px 0}.vis .w{grid-template-columns:1fr}.map,.map iframe{min-height:320px}}
 </style>
-<section style="padding-top:0"><div class="wrap"><div class="galtop"><h2>Galería</h2><p>Fotos de su Instagram. En la versión final se actualizan solas cada vez que publican.</p></div><div class="gal"><img class="gp" src="f1.webp" alt="Foto de Espacio Abierto" width="394" height="394"><img class="gp" src="f2.webp" alt="Foto de Espacio Abierto" width="394" height="394"><img class="gp" src="f3.webp" alt="Foto de Espacio Abierto" width="394" height="394"><img class="gp" src="f4.webp" alt="Foto de Espacio Abierto" width="394" height="394"><img class="gp" src="f5.webp" alt="Foto de Espacio Abierto" width="394" height="394"><img class="gp" src="f6.webp" alt="Foto de Espacio Abierto" width="394" height="394"></div></div></section>
+<section class="vis" id="visita"><div class="w">
+<div class="rv"><span class="cap">Visítanos</span><h2>Te esperamos<br>en el jardín</h2>
+<div class="blk"><h3>DIRECCIÓN</h3><p>C. Simón Bolívar 320, Col. Americana, Guadalajara</p></div>
+<div class="blk"><h3>RESERVACIONES</h3><p><a href="tel:+523311745731">+52 33 1174 5731</a></p></div>
+<div class="blk"><h3>HORARIO</h3><table>
+<tr data-d="0"><th>Lunes</th><td>9:00 – 15:00</td></tr><tr data-d="1"><th>Martes</th><td>9:00 – 16:00</td></tr><tr data-d="2"><th>Miércoles</th><td>9:00 – 16:00</td></tr>
+<tr data-d="3"><th>Jueves</th><td>9:00 – 21:00</td></tr><tr data-d="4"><th>Viernes</th><td>9:00 – 21:00</td></tr><tr data-d="5"><th>Sábado</th><td>9:00 – 21:00</td></tr><tr data-d="6"><th>Domingo</th><td>9:00 – 15:00</td></tr></table></div></div>
+<div class="map rv"><iframe title="Mapa de Espacio Abierto" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Espacio+Abierto,+Sim%C3%B3n+Bol%C3%ADvar+320,+Col+Americana,+Guadalajara&output=embed"></iframe></div>
+</div></section>
 
 <style>
-.vis{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:stretch}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:28px}
-.card h3{font-size:13px;font-weight:700;color:var(--mu);letter-spacing:.04em;margin:0 0 6px}.card p{font-size:17px;margin-bottom:20px}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 0;border-bottom:1px solid var(--line);font-weight:500}td{text-align:right;color:var(--mu)}
-tr.hoy th,tr.hoy td{color:var(--ac);font-weight:700}
-.map{border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:380px;background:var(--bg2)}.map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
-@media(max-width:820px){.vis{grid-template-columns:1fr}}
+footer{background:var(--esp);color:#bfae9c;padding:56px 0 40px;font-size:14px}
+footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .logo b{font-size:20px;color:var(--crema)}footer .logo{text-align:left}
+.fab{position:fixed;right:22px;bottom:22px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--cara);color:var(--esp);display:grid;place-items:center;box-shadow:0 16px 30px -12px rgba(0,0,0,.5);transition:transform .3s}
+.fab:hover{transform:scale(1.08)}.fab svg{width:26px;height:26px}
 </style>
-<section id="horario" style="padding-top:0"><div class="wrap"><h2 id="ubicacion">Visítanos</h2><div class="vis">
-<div class="card"><h3>Dirección</h3><p>C. Simón Bolívar 320, Col. Americana, Guadalajara</p><h3>Teléfono</h3><p><a href="tel:+523311745731">+52 33 1174 5731</a></p>
-<h3>Horario</h3><table><tr data-d="0"><th>Lunes</th><td>9:00 – 15:00</td></tr><tr data-d="1"><th>Martes</th><td>9:00 – 16:00</td></tr><tr data-d="2"><th>Miércoles</th><td>9:00 – 16:00</td></tr><tr data-d="3"><th>Jueves</th><td>9:00 – 21:00</td></tr><tr data-d="4"><th>Viernes</th><td>9:00 – 21:00</td></tr><tr data-d="5"><th>Sábado</th><td>9:00 – 21:00</td></tr><tr data-d="6"><th>Domingo</th><td>9:00 – 15:00</td></tr></table></div>
-<div class="map"><iframe title="Mapa de Espacio Abierto" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Espacio+Abierto,+C.+Simón+Bolívar+320,+Col.+Americana,+Guadalajara&output=embed"></iframe></div>
-</div></div></section>
+<footer><div class="w"><div class="logo"><b>Espacio Abierto</b><small>Café · Jardín · Arte</small></div>
+<span>© 2026 Espacio Abierto · Col. Americana, Guadalajara</span><a href="https://www.instagram.com/_espacio_abierto_/">@_espacio_abierto_</a></div></footer>
+<a class="fab" href="https://wa.me/523311745731?text=Hola%2C%20quiero%20reservar%20una%20mesa" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
 
-<style>
-.fin{text-align:center;padding:100px 0 110px;border-top:1px solid var(--line)}.fin h2{margin-bottom:14px}.fin p{color:var(--mu);margin-bottom:30px}
-footer{padding:26px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--line)}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
-.bar .btn{flex:1;min-height:48px;padding:0 12px;font-size:15px}
-@media(min-width:821px){.bar{display:none}body{padding-bottom:0}}
-</style>
-<section class="fin"><div class="wrap"><h2>Te esperamos</h2><p>C. Simón Bolívar 320, Col. Americana, Guadalajara</p><a class="btn" href="https://wa.me/523311745731?text=Hola%2C%20quiero%20agendar%20una%20cita">Escríbenos por WhatsApp</a></div></section>
-<footer><div class="wrap">© 2026 Espacio Abierto · Col. Americana</div></footer>
-<div class="bar"><a class="btn" href="https://wa.me/523311745731?text=Hola%2C%20quiero%20agendar%20una%20cita">WhatsApp</a><a class="btn o" href="tel:+523311745731">Llamar</a></div>
-<script>{const d=(new Date().getDay()+6)%7;const r=document.querySelector('tr[data-d="'+d+'"]');if(r)r.classList.add('hoy')}</script>
-</body></html>
+<script>{
+const S=[...document.querySelectorAll('.slide')],D=[...document.querySelectorAll('.dots button')];let i=0,t;
+const go=n=>{i=(n+S.length)%S.length;S.forEach((s,k)=>s.classList.toggle('act',k===i));D.forEach((d,k)=>d.setAttribute('aria-current',k===i))};
+const auto=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(()=>go(i+1),6500)};
+D.forEach((d,k)=>d.onclick=()=>{go(k);auto()});document.querySelectorAll('.arr button').forEach(b=>b.onclick=()=>{go(i+ +b.dataset.d);auto()});auto();
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const TB=[...document.querySelectorAll('.thumbs button')],im=document.getElementById('sig-i');
+TB.forEach(b=>b.onclick=()=>{TB.forEach(x=>x.setAttribute('aria-pressed',x===b));im.style.opacity=0;setTimeout(()=>{im.src=b.dataset.i;im.style.opacity=1},250);document.getElementById('sig-t').innerHTML=b.dataset.t;document.getElementById('sig-p').textContent=b.dataset.p});
+const d=(new Date().getDay()+6)%7,r=document.querySelector('tr[data-d="'+d+'"]');if(r)r.classList.add('hoy');
+}</script>
+</body>
+</html>
